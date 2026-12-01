@@ -1,0 +1,18 @@
+Steps gör en uppgift som du gör i webbläsaren till en steg-för-steg-guide.
+
+Öppna Steps från verktygsfältet, tryck på Starta inspelning och gör uppgiften som vanligt. Varje klick blir ett steg med en skärmbild och en text som Klicka på ”Spara”, skriven åt dig. När du stoppar granskar du guiden: redigera texten, gör privata uppgifter suddiga, lägg till pilar, rutor och anteckningar, och ändra ordning på eller ta bort steg. Exportera den sedan som PDF, Word-dokument eller interaktiv webbsida som spelas upp steg för steg, eller kopiera den till ett e-postmeddelande, Teams eller SharePoint.
+
+Privat från grunden
+• Den spelar bara in medan du spelar in, och sidopanelen visar varje steg när det spelas in.
+• Allt stannar på din dator: i webbläsaren eller i en mapp som du väljer. Det finns inga konton, ingen analys och ingen spårning, och inget skickas till oss.
+• Det du skriver spelas bara in om du markerar ”Spela in det som skrivs” för just den inspelningen, och aldrig från lösenordsrutor eller fält med hemliga uppgifter.
+• Webbplatser som du väljer spelas aldrig in.
+• Före varje export visas alla skärmbilder, och möjliga personuppgifter som inte är suddiga pekas ut.
+
+På ditt språk
+Steps finns på 38 språk och följer webbläsarens språk, eller det språk du väljer i Inställningar. En guide kan innehålla sin text på flera språk, och en webbsidesexport öppnas på varje läsares eget språk.
+
+För organisationer
+IT kan installera tillägget för alla och styra val via principer för Edge: webbplatser som aldrig spelas in, ord som alltid görs suddiga, extra fältnamn som aldrig läses, språket och avstängning av ”Spela in det som skrivs”.
+
+Guider kan delas med personer som använder Steps-appen för Windows som .amlsteps-filer, eller via en mapp i OneDrive eller SharePoint som ni båda använder som bibliotek.

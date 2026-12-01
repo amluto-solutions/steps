@@ -1,0 +1,18 @@
+Steps gjør en oppgave du utfører i nettleseren, om til en trinnvis veiledning.
+
+Åpne Steps fra verktøylinjen, trykk på Start opptak, og gjør oppgaven som vanlig. Hvert klikk blir et trinn med et skjermbilde og en tekst som Klikk på «Lagre», skrevet for deg. Når du stopper, går du gjennom veiledningen: Rediger teksten, slør alt som er privat, legg til piler, bokser og merknader, og endre rekkefølgen på eller slett trinn. Eksporter den deretter som PDF, Word-dokument eller interaktiv nettside som spilles av trinn for trinn, eller kopier den inn i en e-post, Teams eller SharePoint.
+
+Personvern fra bunnen av
+• Den tar bare opp mens du tar opp, og sidepanelet viser hvert trinn etter hvert som det tas opp.
+• Alt blir på datamaskinen din: i nettleseren eller i en mappe du velger. Det finnes ingen kontoer, ingen analyse og ingen sporing, og ingenting sendes til oss.
+• Det du skriver, tas bare opp hvis du merker av for «Ta opp det som skrives» for det aktuelle opptaket, og aldri fra passordfelt eller felt som inneholder hemmeligheter.
+• Nettsteder du velger, tas aldri opp.
+• Før hver eksport vises alle skjermbilder, og mulige personopplysninger som ikke er sløret, blir pekt ut.
+
+På ditt språk
+Steps finnes på 38 språk og følger språket i nettleseren, eller det du velger i Innstillinger. En veiledning kan ha teksten sin på flere språk, og en nettsideeksport åpnes på hver lesers eget språk.
+
+For organisasjoner
+IT kan installere den for alle og styre valg gjennom policyer for Edge: nettsteder som aldri tas opp, ord som alltid sløres, ekstra feltnavn som aldri leses, språket, og avslåing av «Ta opp det som skrives».
+
+Veiledninger kan deles med personer som bruker Steps-appen for Windows, som .amlsteps-filer, eller gjennom en OneDrive- eller SharePoint-mappe dere begge bruker som bibliotek.

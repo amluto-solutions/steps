@@ -1,6 +1,6 @@
 {
   "name": "amluto-steps",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Amluto Steps — record a task click by click and turn it into a branded step-by-step guide.",
   "license": "GPL-3.0-or-later",

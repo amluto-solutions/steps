@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Grave uma tarefa no Chrome, clique por clique, e transforme-a em um guia passo a passo.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Grave uma tarefa no seu navegador, clique por clique, e transforme-a em um guia passo a passo.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Grave uma tarefa no Firefox, clique por clique, e transforme-a em um guia passo a passo.",

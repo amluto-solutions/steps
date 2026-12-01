@@ -1,0 +1,18 @@
+A Steps lépésenkénti útmutatót készít egy feladatból, amelyet a böngészőben végez el.
+
+Nyissa meg a Stepst az eszköztárról, kattintson a Felvétel indítása gombra, és végezze el a feladatot a szokásos módon. Minden kattintásból képernyőképes lépés lesz, a Steps által megírt szöveggel, például: Kattintás: „Mentés”. Leállítás után nézze át az útmutatót: szerkessze a szövegeket, mossa el a bizalmas részeket, adjon hozzá nyilakat, kereteket és jegyzeteket, és rendezze át vagy törölje a lépéseket. Ezután exportálja PDF-ként, Word-dokumentumként vagy lépésről lépésre lejátszható interaktív weblapként, vagy másolja be egy e-mailbe, a Teamsbe vagy a SharePointba.
+
+Alapból védi a magánszférát
+• Csak felvétel közben rögzít, és az oldalpanel minden lépést a rögzítéskor megmutat.
+• Minden a számítógépén marad: a böngészőben vagy egy Ön által választott mappában. Nincs fiók, nincs analitika, nincs követés, és semmi sem kerül hozzánk.
+• A begépelt szöveg csak akkor kerül rögzítésre, ha az adott felvételnél bejelöli a „Gépelés rögzítése” lehetőséget, és jelszómezőkből vagy titkos adatokat tartalmazó mezőkből soha.
+• Az Ön által megadott webhelyek soha nem kerülnek rögzítésre.
+• Minden exportálás előtt megmutat minden képernyőképet, és jelzi az elmosatlan lehetséges személyes adatokat.
+
+Az Ön nyelvén
+A Steps 38 nyelven érhető el, és a böngésző nyelvét követi, vagy azt, amelyet a Beállításokban választ. Egy útmutató szövegei több nyelven is megvannak, a weblap-export pedig minden olvasónak a saját nyelvén nyílik meg.
+
+Szervezeteknek
+Az informatikai csapat mindenkinek telepítheti, és Edge-házirendekkel állíthatja be: a soha nem rögzített webhelyeket, a mindig elmosott szavakat, a soha be nem olvasott további mezőneveket, a nyelvet és a „Gépelés rögzítése” kikapcsolását.
+
+Az útmutatók .amlsteps-fájlként megoszthatók a Steps windowsos alkalmazását használókkal, vagy egy közösen könyvtárként használt OneDrive- vagy SharePoint-mappán keresztül.

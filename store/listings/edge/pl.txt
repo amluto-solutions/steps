@@ -1,0 +1,18 @@
+Steps zamienia zadanie wykonywane w przeglądarce w instrukcję krok po kroku.
+
+Otwórz Steps z paska narzędzi, kliknij Rozpocznij nagrywanie i wykonaj zadanie jak zwykle. Każde kliknięcie staje się krokiem ze zrzutem ekranu i opisem, np. Kliknij „Zapisz”, napisanym za Ciebie. Po zatrzymaniu przejrzyj instrukcję: zmień tekst, rozmyj prywatne informacje, dodaj strzałki, ramki i notatki, zmień kolejność kroków lub je usuń. Następnie wyeksportuj ją jako plik PDF, dokument Word lub interaktywną stronę internetową odtwarzaną krok po kroku albo skopiuj ją do wiadomości e-mail, Teams lub SharePoint.
+
+Prywatność od podstaw
+• Nagrywa tylko wtedy, gdy nagrywasz, a panel boczny pokazuje każdy krok w chwili nagrania.
+• Wszystko pozostaje na Twoim komputerze: w przeglądarce lub w wybranym folderze. Bez kont, bez analityki i bez śledzenia, a do nas nic nie jest wysyłane.
+• Wpisywany tekst jest nagrywany tylko wtedy, gdy zaznaczysz opcję „Nagrywaj wpisywany tekst” dla danego nagrania, i nigdy z pól haseł ani pól z poufnymi danymi.
+• Wybrane witryny nigdy nie są nagrywane.
+• Przed każdym eksportem pokazuje każdy zrzut ekranu i wskazuje możliwe dane osobowe, które nie są rozmyte.
+
+W Twoim języku
+Steps obsługuje 38 języków i używa języka przeglądarki albo tego, który wybierzesz w Ustawieniach. Instrukcja może zawierać tekst w kilku językach, a eksport strony internetowej otwiera się w języku każdego czytelnika.
+
+Dla organizacji
+Dział IT może zainstalować rozszerzenie dla wszystkich i ustawić opcje za pomocą zasad Edge: witryny, które nigdy nie są nagrywane, słowa, które są zawsze rozmywane, dodatkowe nazwy pól, które nigdy nie są odczytywane, język oraz wyłączenie opcji „Nagrywaj wpisywany tekst”.
+
+Instrukcje można udostępniać osobom korzystającym z aplikacji Steps dla Windows jako pliki .amlsteps lub przez folder OneDrive albo SharePoint używany wspólnie jako biblioteka.

@@ -1,0 +1,18 @@
+Steps, tarayıcıda yaptığınız bir işi adım adım bir kılavuza dönüştürür.
+
+Steps'i araç çubuğundan açın, Kaydı başlat düğmesine basın ve işi her zamanki gibi yapın. Her tıklama, ekran görüntüsü ve sizin için yazılan “Kaydet” üzerine tıklayın gibi bir metinle bir adım olur. Durdurduğunuzda kılavuzu gözden geçirin: metinleri düzenleyin, özel bilgileri bulanıklaştırın, ok, kutu ve not ekleyin, adımları yeniden sıralayın veya silin. Sonra PDF, Word belgesi ya da adım adım oynatılan etkileşimli bir web sayfası olarak dışarı aktarın veya bir e-postaya, Teams'e ya da SharePoint'e kopyalayın.
+
+Gizlilik odaklı tasarım
+• Yalnızca siz kayıt yaparken kaydeder ve yan panel her adımı kaydedildiği anda gösterir.
+• Her şey bilgisayarınızda kalır: tarayıcınızda veya seçtiğiniz bir klasörde. Hesap, analiz ve izleme yoktur; bize hiçbir şey gönderilmez.
+• Yazdıklarınız yalnızca o kayıt için “Yazılanları kaydet” seçeneğini işaretlerseniz kaydedilir; parola kutularından veya gizli bilgi içeren alanlardan ise asla kaydedilmez.
+• Seçtiğiniz siteler hiçbir zaman kaydedilmez.
+• Her dışarı aktarmadan önce tüm ekran görüntülerini gösterir ve bulanıklaştırılmamış olası kişisel bilgilere dikkat çeker.
+
+Sizin dilinizde
+Steps 38 dil konuşur ve tarayıcınızın dilini ya da Ayarlar'da seçtiğiniz dili izler. Bir kılavuz sözcüklerini birkaç dilde tutabilir ve web sayfası dışarı aktarması her okuyucunun kendi dilinde açılır.
+
+Kuruluşlar için
+BT ekibi uzantıyı herkes için yükleyebilir ve Edge ilkeleriyle seçenekleri belirleyebilir: hiç kaydedilmeyen siteler, her zaman bulanıklaştırılan sözcükler, hiç okunmayan ek alan adları, dil ve “Yazılanları kaydet” seçeneğinin kapatılması.
+
+Kılavuzlar, Windows için Steps uygulamasını kullananlarla .amlsteps dosyaları olarak ya da ikinizin de kitaplık olarak kullandığı bir OneDrive veya SharePoint klasörü aracılığıyla paylaşılabilir.

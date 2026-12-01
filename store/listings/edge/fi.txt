@@ -1,0 +1,18 @@
+Steps tekee selaimessa tekemästäsi tehtävästä vaiheittaisen ohjeen.
+
+Avaa Steps työkalurivistä, valitse Aloita nauhoitus ja tee tehtävä tavalliseen tapaan. Jokaisesta napsautuksesta tulee vaihe, jossa on näyttökuva ja puolestasi kirjoitettu teksti, kuten Napsauta ”Tallenna”. Kun lopetat, tarkista ohje: muokkaa tekstejä, sumenna yksityiset tiedot, lisää nuolia, kehyksiä ja muistiinpanoja sekä järjestä tai poista vaiheita. Vie se sitten PDF-tiedostona, Word-asiakirjana tai vuorovaikutteisena verkkosivuna, joka etenee vaihe vaiheelta, tai kopioi se sähköpostiin, Teamsiin tai SharePointiin.
+
+Yksityisyys alusta asti
+• Se nauhoittaa vain, kun nauhoitus on käynnissä, ja sivupaneeli näyttää jokaisen vaiheen sitä mukaa kuin se nauhoitetaan.
+• Kaikki pysyy tietokoneellasi: selaimessasi tai valitsemassasi kansiossa. Ei tilejä, ei analytiikkaa eikä seurantaa, eikä mitään lähetetä meille.
+• Kirjoittamasi teksti nauhoitetaan vain, jos valitset kyseiselle nauhoitukselle ”Nauhoita näppäilyt”, eikä koskaan salasanaruuduista tai salaisuuksia sisältävistä kentistä.
+• Valitsemiasi sivustoja ei koskaan nauhoiteta.
+• Ennen jokaista vientiä se näyttää jokaisen näyttökuvan ja osoittaa mahdolliset henkilötiedot, joita ei ole sumennettu.
+
+Omalla kielelläsi
+Steps on saatavilla 38 kielellä ja seuraa selaimesi kieltä tai asetuksissa valitsemaasi kieltä. Ohjeen tekstit voivat olla useilla kielillä, ja verkkosivuvienti avautuu kunkin lukijan omalla kielellä.
+
+Organisaatioille
+IT voi asentaa sen kaikille ja määrittää valinnat Edgen käytännöillä: sivustot, joita ei koskaan nauhoiteta, aina sumennettavat sanat, lisäkenttien nimet, joita ei koskaan lueta, kieli sekä ”Nauhoita näppäilyt” -toiminnon poistaminen käytöstä.
+
+Ohjeita voi jakaa Steps-sovellusta Windowsissa käyttävien kanssa .amlsteps-tiedostoina tai OneDrive- tai SharePoint-kansion kautta, jota käytätte molemmat kirjastona.

@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Posnemite opravilo v Chromu klik za klikom in ga spremenite v vodnik po korakih.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Posnemite opravilo v brskalniku klik za klikom in ga spremenite v vodnik po korakih.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Posnemite opravilo v Firefoxu klik za klikom in ga spremenite v vodnik po korakih.",

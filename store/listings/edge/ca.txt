@@ -1,0 +1,18 @@
+Steps converteix una tasca que feu al navegador en una guia pas a pas.
+
+Obriu Steps des de la barra d'eines, premeu Inicia l'enregistrament i feu la tasca com sempre. Cada clic es converteix en un pas amb una captura de pantalla i un text com ara Fer clic a «Desa», escrit automàticament. Quan atureu l'enregistrament, reviseu la guia: editeu el text, difumineu qualsevol cosa privada, afegiu-hi fletxes, requadres i notes, i reordeneu o suprimiu passos. Després exporteu-la com a PDF, document del Word o pàgina web interactiva que es reprodueix pas a pas, o copieu-la en un correu electrònic, al Teams o al SharePoint.
+
+Privadesa des del disseny
+• Només enregistra mentre esteu enregistrant, i el plafó lateral mostra cada pas a mesura que s'enregistra.
+• Tot es queda a l'ordinador: al navegador o en una carpeta que trieu. Sense comptes, sense analítiques, sense seguiment i sense enviar-nos res.
+• El que escriviu només s'enregistra si marqueu «Enregistra el que s'escriu» en aquell enregistrament, i mai als quadres de contrasenya ni als camps que contenen secrets.
+• Els llocs que trieu no s'enregistren mai.
+• Abans de qualsevol exportació, mostra totes les captures de pantalla i assenyala les possibles dades personals que no estan difuminades.
+
+En la vostra llengua
+Steps parla 38 idiomes i segueix l'idioma del navegador, o el que trieu a la Configuració. Una guia pot tenir el text en diversos idiomes, i una pàgina web exportada s'obre en l'idioma de cada lector.
+
+Per a organitzacions
+El departament d'informàtica la pot instal·lar per a tothom i definir opcions mitjançant directives de l'Edge: llocs que no s'enregistren mai, paraules que sempre es difuminen, noms de camps addicionals que no es llegeixen mai, l'idioma i la desactivació d'«Enregistra el que s'escriu».
+
+Les guies es poden compartir com a fitxers .amlsteps amb persones que fan servir l'aplicació Steps per a Windows, o mitjançant una carpeta del OneDrive o del SharePoint que feu servir tots dos com a biblioteca.

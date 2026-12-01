@@ -89,6 +89,8 @@ describe.each(codes.filter((code) => OUTSIDE[code].extension))("%s extension", (
       expect(entry.message.length, key).toBeLessThanOrEqual(key === "extName" ? 75 : 132);
       expect(entry.message, key).not.toMatch(/\$/);
     }
+    // Chrome and Edge show the same description, and Edge turns away one naming another browser.
+    expect(own.extDescription.message).not.toMatch(/chrome|edge|firefox|хром|크롬|クローム/i);
   });
 });
 

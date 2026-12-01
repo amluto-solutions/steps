@@ -38,12 +38,17 @@ const LISTINGS: {
   winget: boolean;
   store: string | null;
   chrome: string | null;
+  edge: string | null;
   firefox: string | null;
 } = {
-  winget: false,
+  // Amluto.Steps 1.0.0 merged into microsoft/winget-pkgs (#445938) on 24/11/2026.
+  winget: true,
   store: null,
   chrome: null,
-  firefox: null,
+  // Published on Edge Add-ons on 25/11/2026.
+  edge: "https://microsoftedge.microsoft.com/addons/detail/animhefbejdjnbcadofikjijcllhmmdp",
+  // Approved on Firefox Add-ons on 28/11/2026.
+  firefox: "https://addons.mozilla.org/firefox/addon/steps-by-amluto/",
 };
 const WINGET_COMMAND = "winget install Amluto.Steps";
 
@@ -507,15 +512,21 @@ export function Download() {
                 </p>
               </div>
               <ul>
-                <Option
-                  icon={GoogleChromeLogo}
-                  title="Chrome and Edge"
-                  body="From the Chrome Web Store, for Google Chrome and Microsoft Edge."
-                >
+                <Option icon={GoogleChromeLogo} title="Chrome" body="From the Chrome Web Store.">
                   {LISTINGS.chrome ? (
                     <a href={LISTINGS.chrome} className={secondary}>
                       <GoogleChromeLogo size={17} weight="bold" aria-hidden="true" />
                       Add to Chrome
+                    </a>
+                  ) : (
+                    waiting
+                  )}
+                </Option>
+                <Option icon={Browser} title="Edge" body="From Microsoft Edge Add-ons.">
+                  {LISTINGS.edge ? (
+                    <a href={LISTINGS.edge} className={secondary}>
+                      <Browser size={17} weight="bold" aria-hidden="true" />
+                      Add to Edge
                     </a>
                   ) : (
                     waiting

@@ -60,23 +60,43 @@ pub use error::{Error, Result};
 /// runs unpackaged (backup installers, development builds).
 #[must_use]
 pub fn package_full_name() -> Option<String> {
+    package_name(|length, buffer| {
+        // SAFETY: as `package_name` describes: a local length, and a buffer of that length or none.
+        unsafe {
+            windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName(length, buffer)
+        }
+    })
+}
+
+/// The package's family name (its name and publisher, without the version), which names its
+/// data folder under `%LOCALAPPDATA%\Packages`; `None` when unpackaged.
+#[must_use]
+pub fn package_family_name() -> Option<String> {
+    package_name(|length, buffer| {
+        // SAFETY: as `package_name` describes: a local length, and a buffer of that length or none.
+        unsafe {
+            windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFamilyName(length, buffer)
+        }
+    })
+}
+
+/// One of the `GetCurrentPackage…Name` calls: first asked for the length only (no buffer), then
+/// into a buffer of exactly that length.
+fn package_name(
+    call: impl Fn(*mut u32, Option<windows::core::PWSTR>) -> windows::Win32::Foundation::WIN32_ERROR,
+) -> Option<String> {
     let mut length = 0u32;
-    // SAFETY: a null buffer asks only for the required length, written to a local.
-    let _ = unsafe {
-        windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName(&raw mut length, None)
-    };
+    let _ = call(&raw mut length, None);
     if length == 0 {
         return None;
     }
     let mut buffer = vec![0u16; usize::try_from(length).ok()?];
-    // SAFETY: `buffer` holds `length` u16s, which is what the call was told it may write.
-    let result = unsafe {
-        windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName(
-            &raw mut length,
-            Some(windows::core::PWSTR(buffer.as_mut_ptr())),
-        )
-    };
-    if result.is_err() {
+    if call(
+        &raw mut length,
+        Some(windows::core::PWSTR(buffer.as_mut_ptr())),
+    )
+    .is_err()
+    {
         return None;
     }
     let end = buffer

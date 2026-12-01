@@ -38,6 +38,12 @@ pub fn package_full_name() -> Option<String> {
     None
 }
 
+/// Never packaged on Linux.
+#[must_use]
+pub fn package_family_name() -> Option<String> {
+    None
+}
+
 /// Whether this is a Wayland session, where global clicks and screenshots can't be taken
 /// (docs/spec/02-capture.md#linux-x11-phase-10). An X11 app under `XWayland` still reaches an X
 /// server, but only its own windows: recording needs an X11 session.

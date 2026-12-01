@@ -1,0 +1,18 @@
+Steps mengubah tugas yang Anda kerjakan di browser menjadi panduan langkah demi langkah.
+
+Buka Steps dari toolbar, tekan Mulai merekam, dan kerjakan tugas seperti biasa. Setiap klik menjadi langkah dengan cuplikan layar dan kata-kata seperti Klik “Simpan”, yang ditulis untuk Anda. Setelah berhenti, tinjau panduannya: edit kata-katanya, buramkan hal pribadi, tambahkan panah, kotak, dan catatan, serta ubah urutan atau hapus langkah. Lalu ekspor sebagai PDF, dokumen Word, atau halaman web interaktif yang diputar langkah demi langkah, atau salin ke email, Teams, atau SharePoint.
+
+Privasi sejak awal
+• Steps hanya merekam saat Anda merekam, dan panel samping menampilkan setiap langkah saat direkam.
+• Semuanya tetap di komputer Anda: di browser Anda, atau di folder yang Anda pilih. Tidak ada akun, analitik, maupun pelacakan, dan tidak ada yang dikirim ke kami.
+• Yang Anda ketik hanya direkam jika Anda mencentang “Rekam yang diketik” untuk rekaman itu, dan tidak pernah dari kotak kata sandi atau bidang yang berisi rahasia.
+• Situs yang Anda pilih tidak pernah direkam.
+• Sebelum ekspor apa pun, Steps menampilkan setiap cuplikan layar dan menunjukkan kemungkinan detail pribadi yang belum diburamkan.
+
+Dalam bahasa Anda
+Steps tersedia dalam 38 bahasa dan mengikuti bahasa browser Anda, atau bahasa yang Anda pilih di Pengaturan. Satu panduan dapat menyimpan kata-katanya dalam beberapa bahasa, dan ekspor halaman web terbuka dalam bahasa masing-masing pembaca.
+
+Untuk organisasi
+Tim TI dapat menginstalnya untuk semua orang dan mengatur pilihan melalui kebijakan Edge: situs yang tidak pernah direkam, kata yang selalu diburamkan, nama bidang tambahan yang tidak pernah dibaca, bahasa, dan menonaktifkan “Rekam yang diketik”.
+
+Panduan dapat dibagikan kepada pengguna aplikasi Steps untuk Windows sebagai file .amlsteps, atau melalui folder OneDrive atau SharePoint yang Anda berdua gunakan sebagai pustaka.

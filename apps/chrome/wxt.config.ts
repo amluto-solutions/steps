@@ -26,7 +26,8 @@ export default defineConfig({
     return {
       // In the browser's language (public/_locales; scripts/i18n/languages.mjs), English otherwise.
       name: "__MSG_extName__",
-      description: firefox ? "__MSG_extDescriptionFirefox__" : "__MSG_extDescriptionChrome__",
+      // Chrome and Edge share a build, and Edge turns away a description naming another browser.
+      description: firefox ? "__MSG_extDescriptionFirefox__" : "__MSG_extDescription__",
       default_locale: "en",
       // Each permission is justified in the store listings (docs/spec/10-distribution.md):
       // storage for guides and settings; the side panel for the recorder (Firefox's sidebar needs

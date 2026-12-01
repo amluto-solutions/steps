@@ -1,0 +1,18 @@
+Steps zmení úlohu, ktorú robíte v prehliadači, na návod krok za krokom.
+
+Otvorte Steps z panela s nástrojmi, kliknite na Spustiť nahrávanie a vykonajte úlohu ako zvyčajne. Z každého kliknutia sa stane krok so snímkou obrazovky a popisom, napríklad Kliknite na „Uložiť“, ktorý sa napíše za vás. Po zastavení návod skontrolujte: upravte texty, rozmažte všetko súkromné, pridajte šípky, rámčeky a poznámky a zmeňte poradie krokov alebo ich odstráňte. Potom ho exportujte ako PDF, dokument Word alebo interaktívnu webovú stránku, ktorá sa prehrá krok za krokom, alebo ho skopírujte do e-mailu, Teams alebo SharePoint.
+
+Súkromie od základu
+• Nahráva len vtedy, keď nahrávate, a bočný panel ukazuje každý krok hneď, ako sa nahrá.
+• Všetko zostáva vo vašom počítači: v prehliadači alebo v priečinku, ktorý zvolíte. Žiadne účty, žiadna analytika, žiadne sledovanie a nič sa nám neodosiela.
+• To, čo píšete, sa nahráva len vtedy, keď pre daný záznam začiarknete „Nahrávať písaný text“, a nikdy z polí na heslá ani z polí s tajnými údajmi.
+• Lokality, ktoré zvolíte, sa nikdy nenahrávajú.
+• Pred každým exportom ukáže každú snímku obrazovky a upozorní na možné osobné údaje, ktoré nie sú rozmazané.
+
+Vo vašom jazyku
+Steps hovorí 38 jazykmi a riadi sa jazykom prehliadača alebo tým, ktorý zvolíte v Nastavení. Návod môže obsahovať text vo viacerých jazykoch a export webovej stránky sa každému čitateľovi otvorí v jeho jazyku.
+
+Pre organizácie
+IT ho môže nainštalovať všetkým a nastaviť možnosti pomocou zásad Edge: lokality, ktoré sa nikdy nenahrávajú, slová, ktoré sa vždy rozmažú, ďalšie názvy polí, ktoré sa nikdy nečítajú, jazyk a vypnutie možnosti „Nahrávať písaný text“.
+
+Návody môžete zdieľať s používateľmi aplikácie Steps pre Windows ako súbory .amlsteps alebo cez priečinok OneDrive či SharePoint, ktorý obaja používate ako knižnicu.

@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Rekam tugas di Chrome klik demi klik dan ubah menjadi panduan langkah demi langkah.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Rekam tugas di browser Anda klik demi klik dan ubah menjadi panduan langkah demi langkah.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Rekam tugas di Firefox klik demi klik dan ubah menjadi panduan langkah demi langkah.",

@@ -66,6 +66,10 @@ const browser = await puppeteer.launch({
   browser: "firefox",
   executablePath: firefoxPath,
   headless: true,
+  // Since Firefox 138 the driver may only run scripts in privileged pages, such as the
+  // extension's own moz-extension:// pages, when Firefox is started with this (Firefox 158 on
+  // 25/11/2026: "System access is required" without it).
+  args: ["--remote-allow-system-access"],
   extraPrefsFirefox: {
     "extensions.webextensions.uuids": JSON.stringify({ "steps@amluto.com": UUID }),
   },
@@ -144,7 +148,9 @@ try {
   await tab.click("#save");
   await pause(900);
 
-  await panel.bringToFront();
+  // Firefox 158 won't activate a privileged (moz-extension://) tab through the driver; the panel
+  // is read and its Stop button pressed without it.
+  await panel.bringToFront().catch(() => {});
   const listed = await panel.$$eval("li", (items) => items.map((item) => item.textContent));
   const [stop] = await panel.$$("xpath/.//button[starts-with(normalize-space(.), 'Stop')]");
   await stop.click();

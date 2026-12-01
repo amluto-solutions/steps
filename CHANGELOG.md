@@ -2,6 +2,11 @@
 
 What changes for people using Steps, newest first. The notes under each version are shown in the app when that version is offered as an update.
 
+## 1.0.3 (01/12/2026)
+
+- **Microsoft Store:** Steps from the Store keeps its preview, logs and support file in its own app folder, so it needs no special permission from Windows.
+- **Browser extension:** its description in Chrome and Edge now fits both browsers.
+
 ## 1.0.2 (24/11/2026)
 
 - **Security updates** to the parts Steps is built on, among them fixes to how it reads web addresses and cookies and to the library that makes PDFs.

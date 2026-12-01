@@ -1,0 +1,18 @@
+Steps gør en opgave, du udfører i browseren, til en trin-for-trin-vejledning.
+
+Åbn Steps fra værktøjslinjen, tryk på Start optagelse, og udfør opgaven som normalt. Hvert klik bliver et trin med et skærmbillede og en tekst som Klik på ”Gem”, skrevet for dig. Når du stopper, gennemgår du vejledningen: Redigér teksten, slør alt privat, tilføj pile, bokse og noter, og flyt eller slet trin. Eksportér den derefter som PDF, Word-dokument eller interaktiv webside, der afspilles trin for trin, eller kopiér den ind i en mail, Teams eller SharePoint.
+
+Privat fra bunden
+• Den optager kun, mens du optager, og sidepanelet viser hvert trin, efterhånden som det optages.
+• Alt bliver på din computer: i din browser eller i en mappe, du vælger. Der er ingen konti, ingen analyse og ingen sporing, og intet sendes til os.
+• Det, du skriver, optages kun, hvis du markerer ”Optag det, der skrives” for den pågældende optagelse, og aldrig fra adgangskodefelter eller felter med hemmelige oplysninger.
+• Websteder, du vælger, optages aldrig.
+• Før hver eksport vises alle skærmbilleder, og mulige personoplysninger, der ikke er sløret, bliver fremhævet.
+
+På dit sprog
+Steps findes på 38 sprog og følger din browsers sprog eller det, du vælger i Indstillinger. En vejledning kan rumme sin tekst på flere sprog, og en websideeksport åbner på hver læsers eget sprog.
+
+Til organisationer
+It-afdelingen kan installere den for alle og styre valg via politikker i Edge: websteder, der aldrig optages, ord, der altid sløres, ekstra feltnavne, der aldrig læses, sproget og deaktivering af ”Optag det, der skrives”.
+
+Vejledninger kan deles med personer, der bruger Steps-appen til Windows, som .amlsteps-filer eller via en OneDrive- eller SharePoint-mappe, som I begge bruger som bibliotek.

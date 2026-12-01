@@ -1,0 +1,18 @@
+Steps pretvara zadatak koji obavljate u pregledniku u vodič korak po korak.
+
+Otvorite Steps s alatne trake, pritisnite „Započni snimanje” i obavite zadatak kao i obično. Svaki klik postaje korak sa snimkom zaslona i tekstom kao što je Kliknite „Spremi”, koji se piše umjesto vas. Kad zaustavite snimanje, pregledajte vodič: uredite tekst, zamutite sve što je privatno, dodajte strelice, okvire i bilješke te promijenite redoslijed koraka ili ih izbrišite. Zatim ga izvezite kao PDF, Word dokument ili interaktivnu web-stranicu koja se reproducira korak po korak ili ga kopirajte u poruku e-pošte, Teams ili SharePoint.
+
+Privatnost na prvom mjestu
+• Snima samo dok snimate, a bočna ploča prikazuje svaki korak čim se snimi.
+• Sve ostaje na vašem računalu: u pregledniku ili u mapi koju odaberete. Nema računa, analitike ni praćenja i ništa nam se ne šalje.
+• Ono što tipkate snima se samo ako za to snimanje označite „Snimaj utipkani tekst”, i nikad iz polja za lozinke ili polja koja sadrže tajne podatke.
+• Web-mjesta koja odaberete nikad se ne snimaju.
+• Prije svakog izvoza prikazuje svaku snimku zaslona i upozorava na moguće osobne podatke koji nisu zamućeni.
+
+Na vašem jeziku
+Steps govori 38 jezika i prati jezik preglednika ili onaj koji odaberete u Postavkama. Vodič može sadržavati tekst na više jezika, a izvoz u web-stranicu svakom se čitatelju otvara na njegovu jeziku.
+
+Za organizacije
+IT ga može instalirati za sve i postaviti mogućnosti pomoću pravila za Edge: web-mjesta koja se nikad ne snimaju, riječi koje se uvijek zamućuju, dodatne nazive polja koji se nikad ne čitaju, jezik i isključivanje mogućnosti „Snimaj utipkani tekst”.
+
+Vodiči se mogu dijeliti s korisnicima aplikacije Steps za Windows kao .amlsteps datoteke ili putem mape na servisu OneDrive ili SharePoint koju oboje upotrebljavate kao biblioteku.

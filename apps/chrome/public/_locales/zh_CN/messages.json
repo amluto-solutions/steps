@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "在 Chrome 中逐次单击录制任务，并将其转换为分步指南。",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "在浏览器中逐次单击录制任务，并将其转换为分步指南。",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "在 Firefox 中逐次单击录制任务，并将其转换为分步指南。",

@@ -1,0 +1,18 @@
+Steps biến một công việc bạn làm trong trình duyệt thành hướng dẫn từng bước.
+
+Mở Steps từ thanh công cụ, nhấn Bắt đầu ghi và làm công việc như bình thường. Mỗi lần bấm thành một bước có ảnh chụp màn hình và lời mô tả như Bấm “Lưu”, được viết sẵn cho bạn. Khi dừng, hãy xem lại hướng dẫn: sửa lời, làm mờ thông tin riêng tư, thêm mũi tên, khung và ghi chú, sắp xếp lại hoặc xóa bước. Sau đó xuất thành PDF, tài liệu Word hoặc trang web tương tác phát từng bước, hoặc sao chép vào email, Teams hay SharePoint.
+
+Riêng tư ngay từ thiết kế
+• Tiện ích chỉ ghi khi bạn đang ghi, và bảng điều khiển bên hiện từng bước ngay khi được ghi.
+• Mọi thứ ở lại trên máy tính của bạn: trong trình duyệt, hoặc trong thư mục bạn chọn. Không có tài khoản, không có phân tích, không theo dõi, và không có gì được gửi cho chúng tôi.
+• Nội dung bạn nhập chỉ được ghi nếu bạn chọn “Ghi nội dung nhập” cho bản ghi đó, và không bao giờ ghi từ ô mật khẩu hay trường chứa thông tin bí mật.
+• Các trang web bạn chọn không bao giờ được ghi.
+• Trước mỗi lần xuất, tiện ích hiện mọi ảnh chụp màn hình và chỉ ra các thông tin có thể là cá nhân chưa được làm mờ.
+
+Bằng ngôn ngữ của bạn
+Steps có 38 ngôn ngữ và theo ngôn ngữ của trình duyệt, hoặc ngôn ngữ bạn chọn trong Cài đặt. Một hướng dẫn có thể chứa nội dung bằng nhiều ngôn ngữ, và bản xuất trang web mở bằng ngôn ngữ của từng người đọc.
+
+Dành cho tổ chức
+Bộ phận IT có thể cài cho mọi người và đặt các lựa chọn qua chính sách của Edge: trang web không bao giờ ghi, từ luôn làm mờ, tên trường bổ sung không bao giờ đọc, ngôn ngữ, và tắt “Ghi nội dung nhập”.
+
+Có thể chia sẻ hướng dẫn với người dùng ứng dụng Steps cho Windows dưới dạng tệp .amlsteps, hoặc qua một thư mục OneDrive hay SharePoint mà cả hai cùng dùng làm thư viện.

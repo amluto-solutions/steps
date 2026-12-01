@@ -1,7 +1,7 @@
 {
   "name": "@amluto-steps/chrome",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "description": "Steps for Chrome (docs/spec/02-capture.md#chrome-edition).",

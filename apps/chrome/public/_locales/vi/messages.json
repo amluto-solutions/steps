@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Ghi lại một công việc trong Chrome theo từng lần bấm và biến nó thành hướng dẫn từng bước.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Ghi lại một công việc trong trình duyệt theo từng lần bấm và biến nó thành hướng dẫn từng bước.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Ghi lại một công việc trong Firefox theo từng lần bấm và biến nó thành hướng dẫn từng bước.",

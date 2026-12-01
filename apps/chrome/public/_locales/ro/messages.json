@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Înregistrați o activitate în Chrome, clic cu clic, și transformați-o într-un ghid pas cu pas.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Înregistrați o activitate în browser, clic cu clic, și transformați-o într-un ghid pas cu pas.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Înregistrați o activitate în Firefox, clic cu clic, și transformați-o într-un ghid pas cu pas.",

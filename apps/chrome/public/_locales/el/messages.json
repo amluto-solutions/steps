@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Καταγράψτε μια εργασία στο Chrome κλικ προς κλικ και μετατρέψτε τη σε οδηγό βήμα προς βήμα.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Καταγράψτε μια εργασία στο πρόγραμμα περιήγησής σας κλικ προς κλικ και μετατρέψτε τη σε οδηγό βήμα προς βήμα.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Καταγράψτε μια εργασία στον Firefox κλικ προς κλικ και μετατρέψτε τη σε οδηγό βήμα προς βήμα.",

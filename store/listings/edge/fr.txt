@@ -1,0 +1,18 @@
+Steps transforme une tâche que vous effectuez dans le navigateur en guide pas à pas.
+
+Ouvrez Steps depuis la barre d'outils, appuyez sur Démarrer l'enregistrement et effectuez la tâche comme d'habitude. Chaque clic devient une étape avec une capture d'écran et un texte comme Cliquer sur « Enregistrer », rédigé pour vous. Quand vous arrêtez, vérifiez le guide : modifiez le texte, floutez tout ce qui est privé, ajoutez des flèches, des cadres et des notes, et réorganisez ou supprimez des étapes. Exportez-le ensuite en PDF, en document Word ou en page web interactive qui se déroule étape par étape, ou copiez-le dans un e-mail, Teams ou SharePoint.
+
+Confidentialité dès la conception
+• L'extension n'enregistre que pendant un enregistrement, et le panneau latéral affiche chaque étape au moment où elle est enregistrée.
+• Tout reste sur votre ordinateur : dans votre navigateur ou dans un dossier de votre choix. Aucun compte, aucune mesure d'audience, aucun pistage, et rien ne nous est envoyé.
+• Ce que vous tapez n'est enregistré que si vous cochez « Enregistrer la saisie » pour cet enregistrement, et jamais dans les zones de mot de passe ni dans les champs qui contiennent des secrets.
+• Les sites que vous choisissez ne sont jamais enregistrés.
+• Avant tout export, l'extension affiche chaque capture d'écran et signale les données personnelles possibles qui ne sont pas floutées.
+
+Dans votre langue
+Steps parle 38 langues et suit la langue de votre navigateur, ou celle que vous choisissez dans les Paramètres. Un guide peut contenir ses textes en plusieurs langues, et une page web exportée s'ouvre dans la langue de chaque lecteur.
+
+Pour les organisations
+Le service informatique peut l'installer pour tout le monde et définir des choix par stratégie Edge : sites jamais enregistrés, mots toujours floutés, noms de champs supplémentaires jamais lus, langue, et désactivation de « Enregistrer la saisie ».
+
+Les guides peuvent être partagés sous forme de fichiers .amlsteps avec les personnes qui utilisent l'application Steps pour Windows, ou via un dossier OneDrive ou SharePoint que vous utilisez tous les deux comme bibliothèque.

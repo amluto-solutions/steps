@@ -1,0 +1,18 @@
+Steps paverčia naršyklėje atliekamą užduotį nuoseklia instrukcija.
+
+Atidarykite Steps iš įrankių juostos, paspauskite „Pradėti įrašymą“ ir atlikite užduotį kaip įprastai. Kiekvienas spustelėjimas tampa žingsniu su ekrano kopija ir už jus parašytais žodžiais, pvz., Spustelėkite „Išsaugoti“. Sustabdę peržiūrėkite instrukciją: redaguokite žodžius, sulieskite privačią informaciją, pridėkite rodyklių, rėmelių ir pastabų, keiskite žingsnių tvarką ar juos naikinkite. Tada eksportuokite ją kaip PDF, Word dokumentą ar interaktyvų tinklalapį, rodantį instrukciją žingsnis po žingsnio, arba nukopijuokite į el. laišką, Teams ar SharePoint.
+
+Sukurta privatumui
+• Įrašoma tik tada, kai įrašote, o šoninis skydelis rodo kiekvieną žingsnį, kai tik jis įrašomas.
+• Viskas lieka jūsų kompiuteryje: naršyklėje arba jūsų pasirinktame aplanke. Jokių paskyrų, jokios analitikos, jokio sekimo, ir mums niekas nesiunčiama.
+• Tai, ką įvedate, įrašoma tik tada, kai tam įrašui pažymite „Įrašyti įvedamą tekstą“, ir niekada iš slaptažodžių laukelių ar laukų, kuriuose yra slaptos informacijos.
+• Jūsų pasirinktos svetainės niekada neįrašomos.
+• Prieš bet kokį eksportą parodomos visos ekrano kopijos ir nurodomi galimi nesulieti asmens duomenys.
+
+Jūsų kalba
+Steps kalba 38 kalbomis ir naudoja jūsų naršyklės kalbą arba tą, kurią pasirenkate parametruose. Instrukcijoje gali būti tekstų keliomis kalbomis, o eksportuotas tinklalapis atsidaro kiekvieno skaitytojo kalba.
+
+Organizacijoms
+IT skyrius gali įdiegti plėtinį visiems ir nustatyti parinktis per Edge strategijas: niekada neįrašomas svetaines, visada suliejamus žodžius, papildomus niekada neskaitomų laukų pavadinimus, kalbą ir parinkties „Įrašyti įvedamą tekstą“ išjungimą.
+
+Instrukcijas galima bendrinti su Steps programos, skirtos Windows, naudotojais kaip .amlsteps failus arba per OneDrive ar SharePoint aplanką, kurį abu naudojate kaip biblioteką.

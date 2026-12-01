@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Zeichnen Sie eine Aufgabe in Chrome Klick für Klick auf, und machen Sie daraus eine Schritt-für-Schritt-Anleitung.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Zeichnen Sie eine Aufgabe in Ihrem Browser Klick für Klick auf, und machen Sie daraus eine Schritt-für-Schritt-Anleitung.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Zeichnen Sie eine Aufgabe in Firefox Klick für Klick auf, und machen Sie daraus eine Schritt-für-Schritt-Anleitung.",

@@ -1,0 +1,18 @@
+Steps turns a task you do in the browser into a step-by-step guide.
+
+Open Steps from the toolbar, press Start recording and do the task as normal. Each click becomes a step with a screenshot and words such as Click "Save", written for you. When you stop, review the guide: edit the words, blur anything private, add arrows, boxes and notes, and reorder or delete steps. Then export it as a PDF, a Word document or an interactive web page that plays step by step, or copy it into an email, Teams or SharePoint.
+
+Private by design
+• It records only while you're recording, and the side panel shows each step as it's recorded.
+• Everything stays on your computer: in your browser, or in a folder you choose. There are no accounts, no analytics and no tracking, and nothing is sent to us.
+• What you type is recorded only if you tick "Record what's typed" for that recording, and never from password boxes or fields that hold secrets.
+• Sites you choose are never recorded.
+• Before any export it shows every screenshot and points out possible personal details that aren't blurred.
+
+In your language
+Steps speaks 38 languages and follows your browser's language, or the one you choose in Settings. A guide can hold its words in several languages, and a web page export opens in each reader's own.
+
+For organisations
+IT can install it for everyone and set choices through Edge policy: sites that are never recorded, words that are always blurred, extra field names that are never read, the language, and turning off "Record what's typed".
+
+Guides can be shared with people using the Steps app for Windows as .amlsteps files, or through a OneDrive or SharePoint folder you both use as a library.

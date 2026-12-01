@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Снимите задатак у прегледачу Chrome клик по клик и претворите га у водич корак по корак.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Снимите задатак у свом прегледачу клик по клик и претворите га у водич корак по корак.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Снимите задатак у прегледачу Firefox клик по клик и претворите га у водич корак по корак.",

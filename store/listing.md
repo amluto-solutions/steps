@@ -37,7 +37,7 @@ Expected result: **3+ / Everyone** in every region.
 
 ## Pricing and availability
 
-Free. All markets. Visibility: **Private audience or "Hide this product in the Store" (direct link only) for the pilot**, as `docs/spec/10-distribution.md` says; public at general availability. No free trial, no add-ons.
+Free. All markets. Visibility: **public** ("Make this product available and discoverable in the Microsoft Store"), since general availability (Phase 8 closed 24/11/2026; first submitted 25/11/2026 with 1.0.2). No free trial, no add-ons.
 
 ---
 
@@ -96,11 +96,7 @@ Partner Center asks for a reason for each restricted capability, in at most 500 
 Steps records how a task is done in any desktop app. While the person records, with a recording bar always on screen, it reads clicks through Windows Raw Input, names the clicked button or field through UI Automation, and screenshots the window. If they tick "Record what's typed", it also reads the keyboard, never in password fields. None of this works from an AppContainer. Nothing is sent anywhere: it all stays on the PC.
 ```
 
-**unvirtualizedResources**
-
-```
-Steps excludes only its own three AppData folders from virtualisation (ExcludedDirectories, not the whole package). It writes a walkthrough preview that it opens in the browser, and opens its logs and support file in File Explorer for the person to email; neither can read a package's private copy. And uninstalling must not delete recordings the person hasn't saved yet. Everything else stays virtualised.
-```
+The package asked for `unvirtualizedResources` too until 1.0.2; the Store refused it (01/12/2026), and from 1.0.3 the package doesn't ask for it.
 
 ### Notes for certification
 

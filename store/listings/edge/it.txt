@@ -1,0 +1,18 @@
+Steps trasforma un'attività che svolgi nel browser in una guida passo passo.
+
+Apri Steps dalla barra degli strumenti, premi Avvia registrazione e svolgi l'attività come al solito. Ogni clic diventa un passaggio con uno screenshot e un testo come Fai clic su “Salva”, scritto automaticamente. Quando ti fermi, rivedi la guida: modifica il testo, sfoca ciò che è privato, aggiungi frecce, riquadri e note, e riordina o elimina i passaggi. Poi esportala come PDF, documento Word o pagina web interattiva che si riproduce passo passo, oppure copiala in un'email, in Teams o in SharePoint.
+
+Privacy fin dalla progettazione
+• Registra solo mentre stai registrando, e il pannello laterale mostra ogni passaggio man mano che viene registrato.
+• Tutto resta sul tuo computer: nel browser o in una cartella che scegli. Nessun account, nessuna analisi dei dati e nessun tracciamento, e nulla viene inviato a noi.
+• Ciò che digiti viene registrato solo se selezioni “Registra la digitazione” per quella registrazione, e mai dalle caselle password o dai campi che contengono dati riservati.
+• I siti che scegli non vengono mai registrati.
+• Prima di ogni esportazione mostra tutti gli screenshot e segnala i possibili dati personali non sfocati.
+
+Nella tua lingua
+Steps parla 38 lingue e segue la lingua del browser o quella che scegli in Impostazioni. Una guida può contenere il suo testo in più lingue, e un'esportazione in pagina web si apre nella lingua di ogni lettore.
+
+Per le organizzazioni
+Il reparto IT può installarla per tutti e impostare le scelte tramite i criteri di Edge: siti mai registrati, parole sempre sfocate, nomi di campo aggiuntivi che non vengono mai letti, la lingua e la disattivazione di “Registra la digitazione”.
+
+Le guide si possono condividere con chi usa l'app Steps per Windows come file .amlsteps, oppure tramite una cartella di OneDrive o SharePoint che usate entrambi come raccolta.

@@ -1,0 +1,18 @@
+Steps muudab brauseris tehtava ülesande samm-sammuliseks juhendiks.
+
+Avage Steps tööriistaribalt, vajutage nuppu Alusta lindistamist ja tehke toiming nagu tavaliselt. Iga klõps muutub sammuks koos kuvatõmmisega ja teie eest kirjutatud sõnadega, näiteks Klõpsa „Salvesta“. Kui lõpetate, vaadake juhend üle: muutke sõnastust, hägustage kõik privaatne, lisage nooli, kaste ja märkmeid ning järjestage samme ümber või kustutage need. Seejärel eksportige see PDF-i, Wordi dokumendi või samm-sammult esitatava interaktiivse veebilehena või kopeerige e-kirja, Teamsi või SharePointi.
+
+Privaatsus on sees
+• See lindistab ainult siis, kui lindistate, ja külgpaneel näitab iga sammu selle lindistamise ajal.
+• Kõik jääb teie arvutisse: teie brauserisse või teie valitud kausta. Kontosid, analüütikat ega jälgimist pole ja meile ei saadeta midagi.
+• Teie trükitut lindistatakse ainult siis, kui märgite selle lindistuse jaoks valiku „Lindista trükitav“, ja mitte kunagi parooliväljadelt ega saladusi sisaldavatelt väljadelt.
+• Saite, mille valite, ei lindistata kunagi.
+• Enne iga eksporti näitab see kõiki kuvatõmmiseid ja juhib tähelepanu võimalikele hägustamata isikuandmetele.
+
+Teie keeles
+Steps kõneleb 38 keelt ja järgib teie brauseri keelt või keelt, mille valite sätetes. Juhend võib hoida oma sõnu mitmes keeles ja veebilehe eksport avaneb iga lugeja oma keeles.
+
+Organisatsioonidele
+IT saab selle kõigile installida ja määrata valikud Edge'i poliitikaga: saidid, mida kunagi ei lindistata, alati hägustatavad sõnad, täiendavad väljanimed, mida kunagi ei loeta, keel ja valiku „Lindista trükitav“ väljalülitamine.
+
+Juhendeid saab jagada Windowsi rakendust Steps kasutavate inimestega .amlsteps-failidena või OneDrive'i või SharePointi kaustaga, mida kasutate mõlemad teegina.

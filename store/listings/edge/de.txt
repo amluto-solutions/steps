@@ -1,0 +1,18 @@
+Steps macht aus einer Aufgabe, die Sie im Browser erledigen, eine Schritt-für-Schritt-Anleitung.
+
+Öffnen Sie Steps über die Symbolleiste, klicken Sie auf „Aufnahme starten“, und erledigen Sie die Aufgabe wie gewohnt. Jeder Klick wird zu einem Schritt mit Screenshot und einem Text wie „Speichern“ anklicken, für Sie geschrieben. Wenn Sie die Aufnahme beenden, prüfen Sie die Anleitung: Texte bearbeiten, Privates weichzeichnen, Pfeile, Rechtecke und Notizen hinzufügen und Schritte umsortieren oder löschen. Exportieren Sie sie dann als PDF, Word-Dokument oder interaktive Webseite, die Schritt für Schritt abläuft, oder kopieren Sie sie in eine E-Mail, Teams oder SharePoint.
+
+Privat von Grund auf
+• Steps zeichnet nur auf, während Sie aufzeichnen, und die Seitenleiste zeigt jeden Schritt, sobald er aufgezeichnet ist.
+• Alles bleibt auf Ihrem Computer: in Ihrem Browser oder in einem Ordner Ihrer Wahl. Es gibt keine Konten, keine Analysen und kein Tracking, und nichts wird an uns gesendet.
+• Was Sie eingeben, wird nur aufgezeichnet, wenn Sie für diese Aufnahme „Eingaben aufzeichnen“ aktivieren, und nie aus Kennwortfeldern oder Feldern mit vertraulichen Daten.
+• Websites, die Sie auswählen, werden nie aufgezeichnet.
+• Vor jedem Export zeigt Steps jeden Screenshot und weist auf mögliche persönliche Angaben hin, die nicht weichgezeichnet sind.
+
+In Ihrer Sprache
+Steps gibt es in 38 Sprachen. Es folgt der Sprache Ihres Browsers oder der Sprache, die Sie in den Einstellungen wählen. Eine Anleitung kann ihre Texte in mehreren Sprachen enthalten, und ein Webseiten-Export öffnet sich in der Sprache des jeweiligen Lesers.
+
+Für Organisationen
+Die IT kann die Erweiterung für alle installieren und Vorgaben über Edge-Richtlinien festlegen: nie aufgezeichnete Websites, immer weichgezeichnete Wörter, zusätzliche Feldnamen, die nie gelesen werden, die Sprache und das Abschalten von „Eingaben aufzeichnen“.
+
+Anleitungen lassen sich mit Nutzern der Steps-App für Windows als .amlsteps-Dateien teilen oder über einen OneDrive- oder SharePoint-Ordner, den Sie beide als Bibliothek verwenden.

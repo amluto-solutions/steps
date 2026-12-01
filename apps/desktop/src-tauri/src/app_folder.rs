@@ -9,6 +9,15 @@
 //! settings, brands and recordings there directly, and `Local`, `Logs`, `WebView` and `Guides`
 //! folders inside it. If that folder can't be written (the program copied into Program Files),
 //! the usual per-user folders are used.
+//!
+//! The Microsoft Store package keeps what other programs must open (the walkthrough preview the
+//! browser shows, the logs and support file Explorer shows) and its web view's data in the
+//! package's own `LocalState` folder. Windows gives a packaged app a private copy of anything it
+//! writes under `AppData`, which the browser and Explorer can't see, but not of its own
+//! `%LOCALAPPDATA%\Packages\<family>\LocalState`, so nothing has to be excluded from that
+//! (the Store refused the `unvirtualizedResources` capability that would have, 01/12/2026). Its
+//! settings, brands and unfinished recordings stay in the private copy of `%APPDATA%\Amluto\Steps`,
+//! which only Steps reads; uninstalling the package removes them, as the Store expects.
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
@@ -31,6 +40,23 @@ pub fn portable_root() -> Option<PathBuf> {
     .clone()
 }
 
+/// The Store package's `LocalState` folder, or `None` when this copy isn't packaged. Worked out
+/// once, like [`portable_root`].
+pub fn store_root() -> Option<PathBuf> {
+    static ROOT: OnceLock<Option<PathBuf>> = OnceLock::new();
+    ROOT.get_or_init(|| {
+        let family = capture::platform::package_family_name()?;
+        let local = std::env::var_os("LOCALAPPDATA")?;
+        writable(
+            Path::new(&local)
+                .join("Packages")
+                .join(family)
+                .join("LocalState"),
+        )
+    })
+    .clone()
+}
+
 /// The folder, if it exists or can be made and a file can be written in it.
 fn writable(folder: PathBuf) -> Option<PathBuf> {
     std::fs::create_dir_all(&folder).ok()?;
@@ -42,6 +68,9 @@ fn writable(folder: PathBuf) -> Option<PathBuf> {
 
 /// Tauri's local app data (`%LOCALAPPDATA%\com.amluto.steps`): previews and support files.
 pub fn local_folder(app: &AppHandle) -> Result<PathBuf, String> {
+    if let Some(root) = store_root() {
+        return Ok(root);
+    }
     match portable_root() {
         Some(root) => Ok(root.join("Local")),
         None => app
@@ -53,6 +82,9 @@ pub fn local_folder(app: &AppHandle) -> Result<PathBuf, String> {
 
 /// Where the logs go (`%LOCALAPPDATA%\com.amluto.steps\logs`).
 pub fn log_folder(app: &AppHandle) -> Result<PathBuf, String> {
+    if let Some(root) = store_root() {
+        return Ok(root.join("logs"));
+    }
     match portable_root() {
         Some(root) => Ok(root.join("Logs")),
         None => app.path().app_log_dir().map_err(|error| error.to_string()),
@@ -82,9 +114,11 @@ pub fn home_folder(app: &AppHandle, name: &str) -> Option<PathBuf> {
 }
 
 /// The web view's own data (its local storage holds some preferences), for the portable
-/// program only; installed copies use Tauri's default.
+/// program and the Store package; the setup's and the `.msi`'s copies use Tauri's default.
 pub fn webview_folder() -> Option<PathBuf> {
-    portable_root().map(|root| root.join("WebView"))
+    store_root()
+        .map(|root| root.join("EBWebView"))
+        .or_else(|| portable_root().map(|root| root.join("WebView")))
 }
 
 /// The folder, worked out once per run (every caller must agree on it).

@@ -49,15 +49,13 @@ describe("the Store package", () => {
     expect(startup).toContain('STARTUP_TASK_ID: &str = "AmlutoStepsStartup"');
   });
 
-  it("keeps the app's own AppData folders visible outside the package", () => {
-    // The browser opens the preview, Explorer shows logs and the support file, and unsaved
-    // recordings survive an uninstall, as with the installers.
-    expect(template).toContain('<rescap:Capability Name="unvirtualizedResources" />');
-    for (const folder of [
-      String.raw`$(KnownFolder:RoamingAppData)\Amluto\Steps`,
-      String.raw`$(KnownFolder:LocalAppData)\com.amluto.steps`,
-    ]) {
-      expect(template).toContain(`<virtualization:ExcludedDirectory>${folder}<`);
-    }
+  it("asks for no restricted capability but runFullTrust, and leaves AppData virtualised", () => {
+    // The Store refused unvirtualizedResources (01/12/2026): what the browser and Explorer open
+    // goes in the package's LocalState folder instead (app_folder.rs).
+    const capabilities = [...template.matchAll(/<rescap:Capability Name="([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(capabilities).toEqual(["runFullTrust"]);
+    expect(template).not.toContain("virtualization:");
   });
 });

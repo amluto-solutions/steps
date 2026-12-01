@@ -1,0 +1,18 @@
+Steps transformă o activitate pe care o faceți în browser într-un ghid pas cu pas.
+
+Deschideți Steps din bara de instrumente, apăsați Pornire înregistrare și efectuați activitatea ca de obicei. Fiecare clic devine un pas cu o captură de ecran și cuvinte precum Clic pe „Salvare”, scrise automat. Când opriți, revizuiți ghidul: editați textele, estompați orice informație privată, adăugați săgeți, chenare și note și reordonați sau ștergeți pași. Apoi exportați-l ca PDF, document Word sau pagină web interactivă care rulează pas cu pas ori copiați-l într-un e-mail, în Teams sau în SharePoint.
+
+Confidențialitate de la bun început
+• Înregistrează doar cât timp înregistrați, iar panoul lateral arată fiecare pas pe măsură ce este înregistrat.
+• Totul rămâne pe computerul dvs.: în browser sau într-un folder pe care îl alegeți. Fără conturi, fără analize și fără urmărire, iar nouă nu ni se trimite nimic.
+• Ce tastați se înregistrează doar dacă bifați „Înregistrați ce se tastează” pentru acea înregistrare și niciodată din casetele de parolă sau din câmpurile care conțin secrete.
+• Site-urile pe care le alegeți nu se înregistrează niciodată.
+• Înainte de orice export, arată fiecare captură de ecran și semnalează posibilele detalii personale neestompate.
+
+În limba dvs.
+Steps vorbește 38 de limbi și urmează limba browserului sau pe cea pe care o alegeți în Setări. Un ghid își poate păstra textele în mai multe limbi, iar un export ca pagină web se deschide în limba fiecărui cititor.
+
+Pentru organizații
+Echipa IT îl poate instala pentru toți utilizatorii și poate stabili opțiuni prin politicile Edge: site-uri care nu se înregistrează niciodată, cuvinte estompate întotdeauna, nume suplimentare de câmpuri care nu sunt citite niciodată, limba și dezactivarea opțiunii „Înregistrați ce se tastează”.
+
+Ghidurile pot fi partajate cu persoanele care folosesc aplicația Steps pentru Windows, ca fișiere .amlsteps, sau printr-un folder OneDrive ori SharePoint pe care îl folosiți amândoi ca bibliotecă.

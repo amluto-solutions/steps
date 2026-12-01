@@ -18,10 +18,11 @@ const MAX_AGE: Duration = Duration::from_hours(30 * 24);
 pub fn plugin<R: Runtime>() -> TauriPlugin<R> {
     let mut builder = tauri_plugin_log::Builder::new()
         .clear_targets()
-        .target(Target::new(match crate::app_folder::portable_root() {
-            // The portable program logs beside itself, like the rest of its data.
-            Some(root) => TargetKind::Folder {
-                path: root.join("Logs"),
+        .target(Target::new(match folder() {
+            // The portable program logs beside itself, like the rest of its data; the Store
+            // package in its LocalState, where Explorer can show the logs.
+            Some(path) => TargetKind::Folder {
+                path,
                 file_name: Some("amluto-steps".into()),
             },
             None => TargetKind::LogDir {
@@ -37,6 +38,14 @@ pub fn plugin<R: Runtime>() -> TauriPlugin<R> {
     }
 
     builder.build()
+}
+
+/// The log folder when it isn't Tauri's usual one: the same as `app_folder::log_folder`, which
+/// needs an `AppHandle` this plugin is built before.
+fn folder() -> Option<std::path::PathBuf> {
+    crate::app_folder::store_root()
+        .map(|root| root.join("logs"))
+        .or_else(|| crate::app_folder::portable_root().map(|root| root.join("Logs")))
 }
 
 /// Deletes log files older than 30 days. Failures are ignored: pruning must never stop the app.

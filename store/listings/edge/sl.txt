@@ -1,0 +1,18 @@
+Steps opravilo, ki ga opravite v brskalniku, spremeni v vodnik po korakih.
+
+Odprite Steps v orodni vrstici, pritisnite Začni snemanje in opravite delo kot običajno. Vsak klik postane korak s posnetkom zaslona in besedilom, kot je Kliknite „Shrani“, ki ga napiše Steps. Ko snemanje ustavite, vodnik pregledate: uredite besedilo, zameglite zasebne podatke, dodajte puščice, okvirje in opombe ter spremenite vrstni red korakov ali jih izbrišite. Nato ga izvozite kot PDF, dokument Word ali interaktivno spletno stran, ki se predvaja korak za korakom, ali ga kopirajte v e-pošto, Teams ali SharePoint.
+
+Zasebno že po načrtu
+• Snema samo, medtem ko snemate, stranska plošča pa prikazuje vsak korak, ko je posnet.
+• Vse ostane v vašem računalniku: v brskalniku ali v mapi, ki jo izberete. Brez računov, brez analitike in brez sledenja, nič se ne pošilja nam.
+• Vtipkano besedilo se snema le, če za to snemanje označite „Snemaj vtipkano besedilo“, nikoli pa iz polj za gesla ali polj s skrivnostmi.
+• Mesta, ki jih izberete, se nikoli ne snemajo.
+• Pred vsakim izvozom prikaže vsak posnetek zaslona in opozori na morebitne osebne podatke, ki niso zamegljeni.
+
+V vašem jeziku
+Steps govori 38 jezikov in sledi jeziku brskalnika ali jeziku, ki ga izberete v Nastavitvah. Vodnik lahko vsebuje besedilo v več jezikih, izvoz spletne strani pa se odpre v jeziku vsakega bralca.
+
+Za organizacije
+Skrbniki IT ga lahko namestijo vsem in nastavijo izbire prek pravilnika za Edge: mesta, ki se nikoli ne snemajo, besede, ki so vedno zamegljene, dodatna imena polj, ki se nikoli ne preberejo, jezik in izklop možnosti „Snemaj vtipkano besedilo“.
+
+Vodnike lahko delite z uporabniki aplikacije Steps za Windows kot datoteke .amlsteps ali prek mape v storitvi OneDrive ali SharePoint, ki jo oba uporabljata kot knjižnico.

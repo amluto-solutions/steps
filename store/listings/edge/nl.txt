@@ -1,0 +1,18 @@
+Steps maakt van een taak die je in de browser uitvoert een stapsgewijze handleiding.
+
+Open Steps vanuit de werkbalk, klik op Opname starten en voer de taak uit zoals altijd. Elke klik wordt een stap met een schermopname en tekst zoals Klik op “Opslaan”, voor je geschreven. Als je stopt, controleer je de handleiding: bewerk de tekst, vervaag wat privé is, voeg pijlen, rechthoeken en notities toe, en zet stappen in een andere volgorde of verwijder ze. Exporteer hem daarna als PDF, Word-document of interactieve webpagina die stap voor stap afspeelt, of kopieer hem naar een e-mail, Teams of SharePoint.
+
+Privacy voorop
+• Steps neemt alleen op terwijl jij opneemt, en het zijpaneel toont elke stap zodra die is opgenomen.
+• Alles blijft op je computer: in je browser, of in een map die je kiest. Er zijn geen accounts, geen analytics en geen tracking, en er wordt niets naar ons gestuurd.
+• Wat je typt, wordt alleen opgenomen als je voor die opname “Getypte tekst opnemen” aanvinkt, en nooit uit wachtwoordvakken of velden met geheime gegevens.
+• Sites die je kiest, worden nooit opgenomen.
+• Voor elke export toont Steps elke schermopname en wijst het op mogelijke persoonsgegevens die niet zijn vervaagd.
+
+In je eigen taal
+Steps is er in 38 talen en volgt de taal van je browser, of de taal die je kiest in Instellingen. Een handleiding kan zijn tekst in meerdere talen bevatten, en een export naar webpagina opent in de eigen taal van elke lezer.
+
+Voor organisaties
+IT kan de extensie voor iedereen installeren en keuzes instellen via beleid voor Edge: sites die nooit worden opgenomen, woorden die altijd worden vervaagd, extra veldnamen die nooit worden gelezen, de taal, en het uitschakelen van “Getypte tekst opnemen”.
+
+Handleidingen kun je delen met mensen die de Steps-app voor Windows gebruiken, als .amlsteps-bestanden of via een OneDrive- of SharePoint-map die jullie allebei als bibliotheek gebruiken.

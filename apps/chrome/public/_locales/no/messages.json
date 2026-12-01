@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Ta opp en oppgave i Chrome klikk for klikk, og gjør den om til en trinnvis veiledning.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Ta opp en oppgave i nettleseren klikk for klikk, og gjør den om til en trinnvis veiledning.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Ta opp en oppgave i Firefox klikk for klikk, og gjør den om til en trinnvis veiledning.",

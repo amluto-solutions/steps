@@ -52,7 +52,7 @@ dependencies = [
 
 [[package]]
 name = "amluto-steps"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "base64 0.23.1",
  "capture",
@@ -639,7 +639,7 @@ dependencies = [
 
 [[package]]
 name = "capture"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "capture-win32",
  "capture-x11",
@@ -656,7 +656,7 @@ dependencies = [
 
 [[package]]
 name = "capture-win32"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "crossbeam-queue",
  "thiserror 2.0.21",
@@ -666,7 +666,7 @@ dependencies = [
 
 [[package]]
 name = "capture-x11"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "crossbeam-queue",
  "image",
@@ -2825,7 +2825,7 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "library"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "image",
  "serde",
@@ -3969,7 +3969,7 @@ dependencies = [
 
 [[package]]
 name = "proto"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "capture",
  "capture-win32",

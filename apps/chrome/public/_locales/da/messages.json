@@ -3,9 +3,9 @@
     "message": "Steps by Amluto",
     "description": "The extension's name in the browser and its store. A brand: the same in every language."
   },
-  "extDescriptionChrome": {
-    "message": "Optag en opgave i Chrome klik for klik, og gør den til en trin-for-trin-vejledning.",
-    "description": "The extension's description in Chrome and Edge (up to 132 characters)."
+  "extDescription": {
+    "message": "Optag en opgave i din browser klik for klik, og gør den til en trin-for-trin-vejledning.",
+    "description": "The extension's description in Chrome and Edge, naming no browser (up to 132 characters)."
   },
   "extDescriptionFirefox": {
     "message": "Optag en opgave i Firefox klik for klik, og gør den til en trin-for-trin-vejledning.",

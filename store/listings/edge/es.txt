@@ -1,0 +1,18 @@
+Steps convierte una tarea que haces en el navegador en una guía paso a paso.
+
+Abre Steps desde la barra de herramientas, pulsa Iniciar grabación y haz la tarea como siempre. Cada clic se convierte en un paso con una captura de pantalla y un texto como Haz clic en “Guardar”, escrito automáticamente. Cuando termines, revisa la guía: edita el texto, desenfoca lo privado, añade flechas, cuadros y notas, y reordena o elimina pasos. Después expórtala como PDF, documento de Word o página web interactiva que se reproduce paso a paso, o cópiala en un correo, en Teams o en SharePoint.
+
+Privado desde el diseño
+• Solo graba mientras estás grabando, y el panel lateral muestra cada paso a medida que se graba.
+• Todo se queda en tu dispositivo: en tu navegador o en la carpeta que elijas. No hay cuentas, análisis ni seguimiento, y no se nos envía nada.
+• Lo que escribes solo se graba si marcas “Grabar lo que se escribe” en esa grabación, y nunca en cuadros de contraseña ni en campos que contienen secretos.
+• Los sitios que elijas nunca se graban.
+• Antes de cualquier exportación, muestra cada captura y señala los posibles datos personales que no estén desenfocados.
+
+En tu idioma
+Steps habla 38 idiomas y sigue el idioma de tu navegador o el que elijas en Configuración. Una guía puede tener su texto en varios idiomas, y una exportación a página web se abre en el idioma de cada lector.
+
+Para organizaciones
+El departamento de TI puede instalarla para todos y establecer opciones mediante directivas de Edge: sitios que nunca se graban, palabras que siempre se desenfocan, nombres de campo adicionales que nunca se leen, el idioma y la desactivación de “Grabar lo que se escribe”.
+
+Las guías se pueden compartir con quienes usan la aplicación Steps para Windows como archivos .amlsteps, o mediante una carpeta de OneDrive o SharePoint que uses con ellos como biblioteca.
