@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.76"
 name = "tauri-winres"
-version = "0.3.6"
+version = "0.3.7"
 authors = [
     "Tauri Programme within The Commons Conservancy",
     "Max Resch <resch.max@gmail.com>",

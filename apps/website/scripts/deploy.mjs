@@ -79,6 +79,11 @@ for (const url of [
   "https://steps.amluto.com/demo/index.html",
   "https://steps.amluto.com/it/",
   "https://steps.amluto.com/help/",
+  // A sample of the other languages' copies (19/12/2026): Italian's folder is /it-it/.
+  "https://steps.amluto.com/de/",
+  "https://steps.amluto.com/it-it/",
+  "https://steps.amluto.com/fr/help/",
+  "https://steps.amluto.com/ja/it/",
   "https://steps.amluto.com/it/amluto-steps-policy-templates.zip",
   "https://steps.amluto.com/it/policy/AmlutoSteps.admx",
   "https://steps.amluto.com/it/policy/en-US/AmlutoSteps.adml",

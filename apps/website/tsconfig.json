@@ -7,6 +7,6 @@
     "outDir": "../../node_modules/.tsbuild/website",
     "types": ["vite/client"]
   },
-  "include": ["src", "vite.config.ts"],
-  "references": [{ "path": "../../packages/core" }]
+  "include": ["src", "src/**/*.json", "vite.config.ts"],
+  "references": [{ "path": "../../packages/core" }, { "path": "../../packages/ui" }]
 }

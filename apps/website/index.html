@@ -5,30 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark light" />
-    <title>Steps by Amluto: step-by-step guides from a single run-through</title>
-    <meta
-      name="description"
-      content="Do a task once and Steps turns every click into a step with a screenshot, worded in any of 38 languages. Blur personal details, brand it, and export to PDF, Word or an interactive web page. Free for Windows, Linux and the browser, and nothing is sent to us: guides go only where you save them."
-    />
-    <meta property="og:title" content="Steps by Amluto" />
-    <meta
-      property="og:description"
-      content="Step-by-step guides from a single run-through, in 38 languages. Free for Windows, Linux and the browser. Nothing is sent to us, and guides go only where you save them."
-    />
+    <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08101d" media="(prefers-color-scheme: dark)" />
+    <!-- theme-boot: the stored light or dark choice, before the first paint (vite.config.ts) -->
+    <title>{{t:meta.title}}</title>
+    <meta name="description" content="{{t:meta.description}}" />
+    <meta property="og:title" content="{{t:meta.ogTitle}}" />
+    <meta property="og:description" content="{{t:meta.ogDescription}}" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://steps.amluto.com/" />
+    <meta property="og:url" content="{{url}}" />
     <!-- The picture for shared links (og/og-image.html, drawn by scripts/og-image.mjs). The ?v= is
          bumped when it changes: Teams and LinkedIn keep the old one by address for days. -->
     <meta property="og:image" content="https://steps.amluto.com/og-image.jpg?v=2" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
-    <meta
-      property="og:image:alt"
-      content="Steps by Amluto: do a task once, get the guide. Free, in 38 languages, for Windows, Linux and the browser."
-    />
+    <meta property="og:image:alt" content="{{t:meta.ogImageAlt}}" />
     <meta property="og:site_name" content="Steps by Amluto" />
     <meta name="twitter:card" content="summary_large_image" />
+    {{alternates}}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=steps" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=steps" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=steps" />
@@ -36,10 +31,7 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <p class="noscript">
-        Steps for Windows:
-        <a href="/download/">download it here</a>.
-      </p>
+      <p class="noscript">{{t:meta.noscript}}</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { ReleaseContext, useRelease } from "../release";
+import { t } from "../i18n";
 import { Footer } from "./Download";
 import { Nav } from "./Hero";
 
@@ -173,7 +174,7 @@ export function DocPage({
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-20 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
         >
-          Skip to the content
+          {t("common.skip")}
         </a>
         <Nav />
         <main
@@ -182,11 +183,11 @@ export function DocPage({
         >
           {header}
           <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:px-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
-            <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:self-start">
+            <nav aria-label={t("common.onThisPage")} className="lg:sticky lg:top-24 lg:self-start">
               <details className="group rounded-[var(--radius-panel)] border border-line bg-surface p-4 lg:hidden">
                 <summary className="flex cursor-pointer items-center gap-2 font-semibold">
                   <ListBullets size={18} aria-hidden="true" />
-                  On this page
+                  {t("common.onThisPage")}
                 </summary>
                 <div className="mt-3">
                   <Contents sections={sections} active={active} />
@@ -194,7 +195,7 @@ export function DocPage({
               </details>
               <div className="hidden lg:block">
                 <p className="mb-3 px-3 text-xs font-semibold tracking-wide text-muted uppercase">
-                  On this page
+                  {t("common.onThisPage")}
                 </p>
                 <Contents sections={sections} active={active} />
                 {aside}

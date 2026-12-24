@@ -44,7 +44,8 @@ const PAGE = `<!doctype html><html lang="en"><head><title>Invoices - Finance por
 <button id="approve"><svg width="10" height="10"></svg> Approve invoice</button>
 <p><label for="supplier">Supplier</label> <input id="supplier"></p>
 <p><label for="pin">Card PIN</label> <input id="pin" type="password"></p>
-<p><button id="save">Save</button> <a id="away" href="__OTHER__">Bank</a></p>
+<p><button id="save">Save</button> <a id="away" href="__OTHER__">Bank</a>
+<a id="statement" href="__OTHER__" target="_blank">Statement</a></p>
 <iframe id="mail" src="__FRAME__" style="position:absolute;left:420px;top:40px;width:360px;height:220px;border:4px solid #888;padding:6px"></iframe>
 </body></html>`;
 
@@ -63,7 +64,7 @@ const server = createServer((request, response) => {
       ? `<!doctype html><title>Bank</title><button id="pay">Pay</button>`
       : request.url?.startsWith("/frame")
         ? FRAME
-        : PAGE.replace("__OTHER__", other).replace(
+        : PAGE.replaceAll("__OTHER__", other).replace(
             "__FRAME__",
             `http://localhost:${server.address().port}/frame`,
           ),
@@ -148,6 +149,14 @@ try {
   });
   await tab.click("#save");
   await pause(700);
+  // Links that take the page, or the tab, away before a screenshot can be taken (#151).
+  const opened = browser.waitForTarget((target) => target.opener() === tab.target());
+  await tab.click("#statement");
+  const statement = await (await opened).page();
+  await pause(700);
+  await statement.close();
+  await tab.bringToFront();
+  await pause(300);
   await tab.click("#away");
   await tab.waitForSelector("#pay");
   await pause(700);
@@ -227,7 +236,19 @@ try {
   console.log("  facts:", kinds.join(", "));
 
   const clicks = records.filter((record) => record.kind === "pageClick");
-  check("each click is recorded", clicks.length === 8, `${clicks.length} of 8`);
+  check("each click is recorded", clicks.length === 9, `${clicks.length} of 9`);
+  const named = (name) => clicks.find((record) => record.target?.innerText === name);
+  for (const [name, where] of [
+    ["Bank", "to another site"],
+    ["Statement", "that opens a new tab"],
+  ]) {
+    const image = named(name)?.capture.image;
+    check(
+      `a click on a link ${where} is recorded, on its own page`,
+      named(name)?.page.title === "Invoices - Finance portal",
+      image ? "with its screenshot" : "without a screenshot",
+    );
+  }
   const inFrame = clicks.find((record) => record.target?.innerText === "Send reply");
   const expected = {
     x: ((sendAt.x + sendBox.left) / sendAt.width) * 100,

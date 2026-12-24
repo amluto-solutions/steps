@@ -2,6 +2,11 @@
 
 What changes for people using Steps, newest first. The notes under each version are shown in the app when that version is offered as an update.
 
+## 1.0.4 (24/12/2026)
+
+- **Browser extension:** a click on a link that opens another site or a new tab is always recorded. Before, the step was sometimes missing. If the page changes too quickly for a screenshot, the step is kept without one.
+- **Security updates** to the parts Steps is built on, among them fixes to how it reads its data files.
+
 ## 1.0.3 (01/12/2026)
 
 - **Microsoft Store:** Steps from the Store keeps its preview, logs and support file in its own app folder, so it needs no special permission from Windows.

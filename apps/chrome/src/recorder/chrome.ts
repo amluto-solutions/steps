@@ -1,7 +1,8 @@
 import { canvasCodec, prepareImage } from "../library/images";
 import { openJournal, journal, type Journal } from "./journal";
-import { createEngine, type EngineEvent } from "./engine";
+import { createEngine, type EngineDeps, type EngineEvent } from "./engine";
 import { openTextStore, textStore } from "./text-store";
+import { pageVisits } from "./visits";
 
 /** The engine wired to Chrome: storage, screenshots, the capture script and messages. */
 
@@ -78,16 +79,24 @@ async function front(windowId: number) {
   return tab?.id;
 }
 
-async function screenshot(windowId: number, tabId: number, original: boolean) {
-  // Only while the clicked tab is in front, before and after: a quick switch to another tab (an
-  // excluded site, say) would otherwise be what the screenshot shows.
-  if ((await front(windowId)) !== tabId) return null;
-  const url = await chrome.tabs.captureVisibleTab(windowId, { format: "png" });
-  if ((await front(windowId)) !== tabId) return null;
+/** Which page each tab is showing; the background tells it as they change. */
+export const visits = pageVisits();
+
+const screenshot: EngineDeps["screenshot"] = async ({ windowId, tabId, visit }, original) => {
+  // Kept only if the clicked tab was in front, before and after, and still on the page clicked:
+  // a quick switch to another tab, or a link followed (to an excluded site, say), would otherwise
+  // be what the screenshot shows. Asked for in the same moment as the first check, not after its
+  // answer: on a link the page is about to go (#151).
+  const [before, url] = await Promise.all([
+    front(windowId),
+    chrome.tabs.captureVisibleTab(windowId, { format: "png" }),
+  ]);
+  if (before !== tabId || (await front(windowId)) !== tabId) return null;
+  if (visit !== undefined && visits.current(tabId) !== visit) return null;
   const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
   const prepared = await prepareImage(canvasCodec, bytes, original ? "original" : "balanced");
   return { image: prepared.blob, width: prepared.width, height: prepared.height };
-}
+};
 
 let displayName = "";
 chrome.storage.local.get("preferences").then(

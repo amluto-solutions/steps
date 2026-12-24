@@ -1,10 +1,11 @@
-import { Buildings, Coffee, Heart } from "@phosphor-icons/react";
+import { Coffee, Heart } from "@phosphor-icons/react";
 
+import { t } from "../i18n";
 import { Reveal, SUPPORT_URL } from "./shared";
 
 /**
- * Funding what comes next: Buy Me a Coffee for anyone, and sponsorship for a company, as Handy does
- * (handy.computer; 02/10/2026: "it's way too discrete ... we should plug it more"). Support
+ * Funding what comes next: Buy Me a Coffee. Its "Sponsor as a company" button went (03/12/2026):
+ * there's no sponsorship offer. After Handy's page (handy.computer; 02/10/2026: "it's way too discrete ... we should plug it more"). Support
  * pays for future work, not for Steps staying free ("Money drives future work, not keeping existing
  * free"). It goes to Amluto Solutions Ltd, and the page says so.
  */
@@ -21,23 +22,16 @@ export function Support() {
           <div className="flex flex-col gap-4">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent">
               <Heart size={15} weight="fill" aria-hidden="true" />
-              Support Steps
+              {t("common.footer.support")}
             </span>
             <h2
               id="support-title"
               className="font-display text-4xl font-semibold tracking-tight text-balance"
             >
-              Help build what&rsquo;s next
+              {t("support.title")}
             </h2>
-            <p className="max-w-[60ch] text-lg leading-relaxed text-muted">
-              Steps is free and open source, and stays that way. Support pays for the next releases:
-              the features people ask for, more apps it can read, and quicker fixes. If Steps saves
-              you or your team time, buy us a coffee.
-            </p>
-            <p className="text-sm text-muted">
-              Steps is made by Amluto Solutions Ltd, a UK software company. Our client work pays the
-              running costs; support goes to Amluto and pays for more time on Steps.
-            </p>
+            <p className="max-w-[60ch] text-lg leading-relaxed text-muted">{t("support.body")}</p>
+            <p className="text-sm text-muted">{t("support.about")}</p>
           </div>
           <div className="flex flex-col items-stretch gap-3 sm:flex-row lg:flex-col">
             <a
@@ -45,14 +39,7 @@ export function Support() {
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-base font-semibold whitespace-nowrap text-accent-ink transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-10px_var(--accent)] active:translate-y-0 active:scale-[0.98]"
             >
               <Coffee size={20} weight="bold" aria-hidden="true" />
-              Buy us a coffee
-            </a>
-            <a
-              href="mailto:steps@amluto.com?subject=Sponsoring%20Steps"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line px-6 text-base font-semibold whitespace-nowrap transition-transform hover:-translate-y-0.5 hover:border-accent active:scale-[0.98]"
-            >
-              <Buildings size={20} weight="bold" aria-hidden="true" />
-              Sponsor as a company
+              {t("support.button")}
             </a>
           </div>
         </div>

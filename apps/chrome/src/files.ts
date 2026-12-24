@@ -136,7 +136,7 @@ export function browserFiles(): FileAccess {
 
   return {
     async pickFile(_title, filters) {
-      let file: File | null = null;
+      let file: File | null;
       if (picker.showOpenFilePicker) {
         try {
           const [handle] = await picker.showOpenFilePicker({ types: pickerTypes(filters) });

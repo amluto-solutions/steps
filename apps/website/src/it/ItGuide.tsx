@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { C, DocPage, DocSection, Note, Table } from "../components/doc";
 import { CodeBlock } from "../components/shared";
+import { localHref, rich, siteLanguage, t } from "../i18n";
 import { releasePage, useReleaseState } from "../release";
 
 /**
@@ -14,29 +15,34 @@ import { releasePage, useReleaseState } from "../release";
 
 const POLICY_ZIP = `/it/amluto-steps-policy-templates.zip?v=${__POLICY_VERSION__}`;
 const KEY = "Software\\Policies\\Amluto\\Steps";
+const SITE = "steps.amluto.com";
 
-const SECTIONS = [
-  { id: "installers", title: "Choose an installer" },
-  { id: "msi", title: "Install with the MSI" },
-  { id: "properties", title: "MSI properties" },
-  { id: "group-policy", title: "Group Policy" },
-  { id: "intune", title: "Intune" },
-  { id: "registry", title: "Registry values" },
-  { id: "recipes", title: "Common set-ups" },
-  { id: "locks", title: "Guide password locks" },
-  { id: "updates", title: "Updates" },
-  { id: "privacy", title: "What it records" },
-  { id: "files", title: "Where things are kept" },
-  { id: "special", title: "Admin tools and remote desktops" },
-  { id: "uninstall", title: "Uninstall" },
-  { id: "linux", title: "Linux (beta)" },
-  { id: "help", title: "Getting help" },
-] as const;
+/** The titles are looked up at render: the words load before the first render, not before modules run. */
+const sections = () => [
+  { id: "installers", title: t("it.section.installers") },
+  { id: "msi", title: t("it.section.msi") },
+  { id: "properties", title: t("it.section.properties") },
+  { id: "group-policy", title: t("it.section.groupPolicy") },
+  { id: "intune", title: t("it.section.intune") },
+  { id: "registry", title: t("it.section.registry") },
+  { id: "recipes", title: t("it.section.recipes") },
+  { id: "locks", title: t("it.section.locks") },
+  { id: "updates", title: t("it.section.updates") },
+  { id: "privacy", title: t("it.section.privacy") },
+  { id: "files", title: t("it.section.files") },
+  { id: "special", title: t("it.section.special") },
+  { id: "uninstall", title: t("it.section.uninstall") },
+  { id: "linux", title: t("it.section.linux") },
+  { id: "help", title: t("it.section.help") },
+];
 
-type SectionId = (typeof SECTIONS)[number]["id"];
+/** A value, file name, key or setting in running text, as a slot of a message. */
+const code = (text: string) => <C>{text}</C>;
 
-function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const section = SECTIONS.find((found) => found.id === id) ?? { id, title: "" };
+const email = <a href="mailto:steps@amluto.com">steps@amluto.com</a>;
+
+function Section({ id, children }: { id: string; children: ReactNode }) {
+  const section = sections().find((found) => found.id === id) ?? { id, title: "" };
   return <DocSection section={section}>{children}</DocSection>;
 }
 
@@ -53,11 +59,17 @@ function Header() {
   const state = useReleaseState();
   const release = state.kind === "ready" ? state.release : null;
   const facts = [
-    { label: "Runs on", value: "Windows 11 (24H2 and later), 64-bit" },
-    { label: "Installs", value: "per machine with the MSI, or per person with the setup" },
-    // A zero-width space after each backslash: the path breaks there, never inside a word.
-    { label: "Settings live in", value: `HKLM or HKCU\\${KEY}`.replaceAll("\\", "\\​") },
-    { label: "Talks to", value: "nothing but its own update check, which you can turn off" },
+    { label: t("it.fact.runsOn"), value: t("it.fact.runsOnValue") },
+    { label: t("it.fact.installs"), value: t("it.fact.installsValue") },
+    {
+      label: t("it.fact.settings"),
+      // A zero-width space after each backslash: the path breaks there, never inside a word.
+      value: t("it.fact.settingsValue", {
+        hklm: "HKLM",
+        hkcu: `HKCU\\${KEY}`.replaceAll("\\", "\\​"),
+      }),
+    },
+    { label: t("it.fact.talksTo"), value: t("it.fact.talksToValue") },
   ];
   return (
     <section className="relative overflow-hidden border-b border-line">
@@ -71,15 +83,12 @@ function Header() {
         <div className="flex flex-col gap-6">
           <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-accent uppercase">
             <Buildings size={18} weight="duotone" aria-hidden="true" />
-            IT guide
+            {t("it.header.eyebrow")}
           </p>
           <h1 className="max-w-[18ch] font-display text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl">
-            Deploying and managing Steps
+            {t("it.header.title")}
           </h1>
-          <p className="max-w-[60ch] text-lg leading-relaxed text-muted">
-            A silent install, settings for everyone through Group Policy, Intune or the registry,
-            and exactly what the app reads and keeps, for your security review.
-          </p>
+          <p className="max-w-[60ch] text-lg leading-relaxed text-muted">{t("it.header.intro")}</p>
           <div className="flex flex-wrap gap-3">
             <a
               href={POLICY_ZIP}
@@ -87,20 +96,22 @@ function Header() {
               className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold whitespace-nowrap text-accent-ink transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
             >
               <FileZip size={20} weight="bold" aria-hidden="true" />
-              Policy templates (ADMX)
+              {t("it.header.templates")}
             </a>
             <a
               href={release?.msi.url ?? releasePage()}
               className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-surface px-6 font-semibold whitespace-nowrap transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
             >
               <DownloadSimple size={20} weight="bold" aria-hidden="true" />
-              {release ? `MSI ${release.version}` : "The MSI"}
+              {release
+                ? t("it.header.msiVersion", { version: release.version })
+                : t("it.header.msi")}
             </a>
           </div>
         </div>
         <dl className="grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-line bg-line sm:grid-cols-2">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-1 bg-surface p-5">
+          {facts.map((fact, index) => (
+            <div key={index} className="flex flex-col gap-1 bg-surface p-5">
               <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
                 {fact.label}
               </dt>
@@ -118,91 +129,84 @@ function Guide() {
   const msi = state.kind === "ready" ? state.release.msi.name : "amluto-steps-x64.msi";
   const setup = state.kind === "ready" ? state.release.setup.name : "amluto-steps-x64-setup.exe";
   const sha = state.kind === "ready" ? state.release.msi.sha256 : null;
+  const downloadLink = { download: (c: ReactNode) => <a href={localHref("/#download")}>{c}</a> };
+  const cmdAdmin = t("it.code.cmdAdmin");
+  const msiProperties = t("it.code.msiProperties");
 
   return (
     <>
       <Section id="installers">
-        <p>
-          Two installers, from the same build. For deploying to a team, use the <strong>MSI</strong>
-          . There&rsquo;s also a portable program that runs without installing, for trying Steps out
-          or a PC where nothing can be installed. It updates itself only once someone switches on
-          Update automatically, and it reads the same policy settings, DisableUpdateCheck included.
-        </p>
+        <p>{rich("it.installers.intro", {}, { setting: "DisableUpdateCheck" })}</p>
         <Table
-          label="The installers compared"
-          head={["", "MSI", "Setup (.exe)"]}
+          label={t("it.installers.tableLabel")}
+          head={["", "MSI", t("it.installers.colSetup")]}
           rows={[
-            ["File", <C key="m">{msi}</C>, <C key="s">{setup}</C>],
+            [t("it.installers.file"), <C key="m">{msi}</C>, <C key="s">{setup}</C>],
             [
-              "Installs for",
-              "everyone on the PC; needs admin rights",
-              "the person signed in; no admin rights",
+              t("it.installers.installsFor"),
+              t("it.installers.installsForMsi"),
+              t("it.installers.installsForSetup"),
             ],
             [
-              "Updates",
-              "never checks: you deploy new versions",
-              "checks steps.amluto.com, downloads signed updates, installs at the next start",
+              t("it.installers.updates"),
+              t("it.installers.updatesMsi"),
+              t("it.installers.updatesSetup", { site: SITE }),
             ],
             [
-              "Settings at install",
-              "yes, as properties (below)",
-              "no: use Group Policy, Intune or the registry",
+              t("it.installers.settingsAtInstall"),
+              t("it.installers.settingsAtInstallMsi"),
+              t("it.installers.settingsAtInstallSetup"),
             ],
-            ["Best for", "Intune, Configuration Manager, scripts", "individuals"],
+            [
+              t("it.installers.bestFor"),
+              t("it.installers.bestForMsi"),
+              t("it.installers.bestForSetup"),
+            ],
           ]}
         />
-        <p>
-          Both fetch Microsoft Edge WebView2 if the PC doesn&rsquo;t have it; Windows 11 already
-          does. For networks that can&rsquo;t reach Microsoft, an MSI with WebView2 included is
-          available from <a href="mailto:steps@amluto.com">steps@amluto.com</a>. The Microsoft Store
-          version is waiting for its listing.
-        </p>
+        <p>{rich("it.installers.webview", {}, { email })}</p>
       </Section>
 
       <Section id="msi">
-        <p>A quiet install, with a log to check afterwards:</p>
+        <p>{t("it.msi.quiet")}</p>
         <CodeBlock
           className=""
           wrap
-          language="Command Prompt (as administrator)"
+          language={cmdAdmin}
           code={`msiexec /i ${msi} /quiet /norestart /l*v "%TEMP%\\amluto-steps-install.log"`}
         />
-        <p>
-          Settings go on the same line as properties. This one switches off &ldquo;Record
-          what&rsquo;s typed&rdquo;, never records two apps, and starts Steps when people sign in:
-        </p>
+        <p>{t("it.msi.withProperties")}</p>
         <CodeBlock
           className=""
           wrap
-          language="Command Prompt (as administrator)"
+          language={cmdAdmin}
           code={`msiexec /i ${msi} /quiet /norestart DISABLEKEYSTROKES=1 EXCLUDEDAPPS="KeePass.exe;payroll.exe" AUTOSTART=1`}
         />
-        <p>
-          To upgrade, install the newer MSI the same way. It replaces the old version and keeps the
-          properties you gave before, unless you give new ones.
-        </p>
+        <p>{t("it.msi.upgrade")}</p>
         <Note tone="warn">
-          <strong>Paths with %USERPROFILE%</strong> must reach the installer as written, so that
-          each person&rsquo;s own folder is used. Command Prompt would fill in the installing
-          account&rsquo;s folder instead: in a <C>.cmd</C> file write <C>%%USERPROFILE%%</C>, or run
-          msiexec from PowerShell, which leaves it alone.
+          {rich(
+            "it.msi.paths",
+            {},
+            {
+              variable: "%USERPROFILE%",
+              cmd: code(".cmd"),
+              escaped: code("%%USERPROFILE%%"),
+              msiexec: "msiexec",
+            },
+          )}
         </Note>
-        {sha && (
-          <p className="text-sm">
-            SHA-256 of {msi}: <C>{sha}</C>
-          </p>
-        )}
+        {sha && <p className="text-sm">{rich("it.msi.sha", {}, { file: msi, sha: code(sha) })}</p>}
       </Section>
 
       <Section id="properties">
-        <p>
-          Each property writes one value under <C>HKLM\{KEY}</C>, the same place Group Policy
-          writes. A property you don&rsquo;t give writes nothing. Lists are one value separated by
-          semicolons.
-        </p>
+        <p>{rich("it.properties.intro", {}, { key: code(`HKLM\\${KEY}`) })}</p>
         <Table
-          label="MSI properties"
-          head={["Property", "Registry value", "Example"]}
+          label={t("it.properties.tableLabel")}
+          head={[
+            t("it.properties.colProperty"),
+            t("it.properties.colValue"),
+            t("it.properties.colExample"),
+          ]}
           rows={[
             [
               "LIBRARIES",
@@ -224,68 +228,89 @@ function Guide() {
             ],
             ["DEFAULTPDFBRAND", "DefaultPdfBrand", <C key="7">contoso</C>],
             ["APPCOLOURSBRAND", "AppColoursBrand", <C key="8">contoso</C>],
-            ["AUTOSTART", "AutoStart", <C key="9">1 (on) or 0 (off)</C>],
+            ["AUTOSTART", "AutoStart", <C key="9">{t("it.properties.onOff")}</C>],
             ["LOCKED", "Locked", <C key="10">"ScreenshotMode;ExportFolder"</C>],
             ["DISABLEKEYSTROKES", "DisableKeystrokeRecording", <C key="11">1</C>],
             [
               "RECORDTYPINGBYDEFAULT",
               "RecordTypingByDefault",
-              <C key="13">1 (starts ticked) or 0 (starts unticked)</C>,
+              <C key="13">{t("it.properties.tickedUnticked")}</C>,
             ],
             [
               "INCLUDEOUTPUTBYDEFAULT",
               "IncludeCommandOutputByDefault",
-              <C key="14">1 (starts ticked) or 0 (starts unticked)</C>,
+              <C key="14">{t("it.properties.tickedUnticked")}</C>,
             ],
-            ["BLURSTRENGTH", "BlurStrength", <C key="15">light, standard or thorough</C>],
-            ["SHOWUNNAMEDTYPING", "ShowUnnamedTyping", <C key="16">1 (shown) or 0 (not shown)</C>],
+            [
+              "BLURSTRENGTH",
+              "BlurStrength",
+              <C key="15">
+                {t("it.properties.strength", {
+                  light: "light",
+                  standard: "standard",
+                  thorough: "thorough",
+                })}
+              </C>,
+            ],
+            ["SHOWUNNAMEDTYPING", "ShowUnnamedTyping", <C key="16">{t("it.properties.shown")}</C>],
             ["DISABLEGUIDELOCKS", "DisableGuideLocks", <C key="19">1</C>],
             [
               "GUIDELOCKRECOVERYPASSWORD",
               "GuideLockRecoveryPassword",
-              <C key="20">pbkdf2-sha256$600000$&hellip;</C>,
+              <C key="20">pbkdf2-sha256$600000$…</C>,
             ],
-            ["RECORDPCANDLOGIN", "RecordPcAndLogin", <C key="21">1 (recorded) or 0 (not)</C>],
+            ["RECORDPCANDLOGIN", "RecordPcAndLogin", <C key="21">{t("it.properties.recorded")}</C>],
             ["STEPSLANGUAGE", "Language", <C key="17">de</C>],
-            ["LANGUAGETONE", "LanguageTone", <C key="18">casual, plain or formal</C>],
+            [
+              "LANGUAGETONE",
+              "LanguageTone",
+              <C key="18">
+                {t("it.properties.tone", { casual: "casual", plain: "plain", formal: "formal" })}
+              </C>,
+            ],
             ["DISABLEUPDATECHECK", "DisableUpdateCheck", <C key="12">1</C>],
           ]}
         />
         <p>
-          The language is <C>STEPSLANGUAGE</C>, not <C>LANGUAGE</C>, which Windows Installer uses
-          itself. What each value does is under <a href="#registry">Registry values</a>. The values
-          are removed when the app is uninstalled. To drop one, uninstall and install again without
-          it. Use either MSI properties or Group Policy for a setting, not both: they write the same
-          value.
+          {rich(
+            "it.properties.note",
+            { registry: (c) => <a href="#registry">{c}</a> },
+            { property: code("STEPSLANGUAGE"), windows: code("LANGUAGE") },
+          )}
         </p>
       </Section>
 
       <Section id="group-policy">
         <ol className="flex list-decimal flex-col gap-3 pl-5 marker:font-semibold marker:text-accent">
           <li>
-            Download the <a href={POLICY_ZIP}>policy templates</a>. The zip holds{" "}
-            <C>AmlutoSteps.admx</C> and <C>en-US\AmlutoSteps.adml</C>, laid out as{" "}
-            <C>PolicyDefinitions</C>.
+            {rich(
+              "it.gp.step1",
+              { download: (c) => <a href={POLICY_ZIP}>{c}</a> },
+              {
+                admx: code("AmlutoSteps.admx"),
+                adml: code("en-US\\AmlutoSteps.adml"),
+                folder: code("PolicyDefinitions"),
+              },
+            )}
           </li>
           <li>
-            Copy both into your central store,{" "}
-            <C>\\&lt;domain&gt;\SYSVOL\&lt;domain&gt;\Policies\PolicyDefinitions</C>, or into{" "}
-            <C>C:\Windows\PolicyDefinitions</C> on one PC. The <C>.adml</C> goes in the <C>en-US</C>{" "}
-            folder.
+            {rich(
+              "it.gp.step2",
+              {},
+              {
+                central: <C>\\&lt;domain&gt;\SYSVOL\&lt;domain&gt;\Policies\PolicyDefinitions</C>,
+                local: code("C:\\Windows\\PolicyDefinitions"),
+                adml: code(".adml"),
+                enUs: code("en-US"),
+              },
+            )}
           </li>
-          <li>
-            In the Group Policy editor, the settings are under{" "}
-            <strong>Administrative Templates &gt; Amluto &gt; Steps</strong>, in both Computer and
-            User Configuration.
-          </li>
-          <li>
-            Steps reads its settings when it starts. After <C>gpupdate</C>, quit it from the tray
-            and open it again (or sign out and in).
-          </li>
+          <li>{rich("it.gp.step3")}</li>
+          <li>{rich("it.gp.step4", {}, { gpupdate: code("gpupdate") })}</li>
         </ol>
         <Table
-          label="Group Policy settings"
-          head={["Setting", "Folder", "Registry value"]}
+          label={t("it.gp.tableLabel")}
+          head={[t("it.gp.colSetting"), t("it.gp.colFolder"), t("it.gp.colValue")]}
           rows={[
             ["Add libraries", "Libraries", "Libraries"],
             ["Default library for new recordings", "Libraries", "DefaultLibrary"],
@@ -294,18 +319,14 @@ function Guide() {
             ["Always-blur words", "Privacy", "BlurTerms"],
             ["Sensitive field names", "Privacy", "SensitiveFieldPatterns"],
             ["Blur suggestions", "Privacy", "BlurStrength"],
+            ["Turn off “Record what’s typed”", "Privacy", "DisableKeystrokeRecording"],
             [
-              "Turn off \u201cRecord what\u2019s typed\u201d",
-              "Privacy",
-              "DisableKeystrokeRecording",
-            ],
-            [
-              "Start recordings with \u201cRecord what\u2019s typed\u201d ticked",
+              "Start recordings with “Record what’s typed” ticked",
               "Privacy",
               "RecordTypingByDefault",
             ],
             [
-              "Start recordings with \u201cInclude command output\u201d ticked",
+              "Start recordings with “Include command output” ticked",
               "Privacy",
               "IncludeCommandOutputByDefault",
             ],
@@ -322,23 +343,19 @@ function Guide() {
             ["Language of Steps", "Steps", "Language"],
           ]}
         />
-        <p>
-          Each setting has its own explanation in the editor. Computer Configuration wins over User
-          Configuration, except for the four lists that add up: apps never recorded, always-blur
-          words, sensitive field names and locked settings.
-        </p>
+        <p>{t("it.gp.note")}</p>
+        {/* Only the en-US ADML ships, so the editor shows the setting names in English. */}
+        {siteLanguage() !== "en" && <p>{t("it.gp.namesNote")}</p>}
       </Section>
 
       <Section id="intune">
+        <p>{rich("it.intune.app", {}, { example: code("DISABLEKEYSTROKES=1") })}</p>
         <p>
-          <strong>The app:</strong> add the MSI as a Windows line-of-business app, and put any
-          properties in its command-line arguments (for example <C>DISABLEKEYSTROKES=1</C>). Intune
-          installs it quietly.
-        </p>
-        <p>
-          <strong>The settings:</strong> import the templates under Devices, Configuration,{" "}
-          <strong>Import ADMX</strong>, giving it <C>AmlutoSteps.admx</C> and{" "}
-          <C>AmlutoSteps.adml</C>, which are also here on their own:
+          {rich(
+            "it.intune.settings",
+            {},
+            { admx: code("AmlutoSteps.admx"), adml: code("AmlutoSteps.adml") },
+          )}
         </p>
         <div className="flex flex-wrap gap-3 text-sm">
           <a
@@ -358,194 +375,124 @@ function Guide() {
             AmlutoSteps.adml
           </a>
         </div>
-        <p>
-          Then create a configuration profile from{" "}
-          <strong>Imported Administrative templates</strong>. The settings are the same as in Group
-          Policy. Intune&rsquo;s menus move from time to time, so the names may differ slightly.
-        </p>
+        <p>{rich("it.intune.profile")}</p>
       </Section>
 
       <Section id="registry">
-        <p>
-          Group Policy, Intune and the MSI all end up here, so you can also set these values
-          directly, with any tool that writes the registry.
-        </p>
+        <p>{t("it.registry.intro")}</p>
         <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-accent">
           <li>
-            <C>HKLM\{KEY}</C> applies to everyone on the PC; <C>HKCU\{KEY}</C> to one person.
+            {rich(
+              "it.registry.scope",
+              {},
+              { hklm: code(`HKLM\\${KEY}`), hkcu: code(`HKCU\\${KEY}`) },
+            )}
           </li>
           <li>
-            Where both have a value, the PC&rsquo;s wins. <C>ExcludedApps</C>, <C>BlurTerms</C>,{" "}
-            <C>SensitiveFieldPatterns</C> and <C>Locked</C> are combined from both.
+            {rich(
+              "it.registry.precedence",
+              {},
+              {
+                excludedApps: code("ExcludedApps"),
+                blurTerms: code("BlurTerms"),
+                sensitive: code("SensitiveFieldPatterns"),
+                locked: code("Locked"),
+              },
+            )}
           </li>
-          <li>
-            Read when Steps starts. Staff see these settings marked &ldquo;Set by your
-            organisation&rdquo; and can&rsquo;t change them, and importing a settings file is
-            switched off.
-          </li>
+          <li>{t("it.registry.read")}</li>
         </ul>
         <Table
-          label="Registry values"
-          head={["Value", "Type", "What it does"]}
+          label={t("it.registry.tableLabel")}
+          head={[t("it.registry.colValue"), t("it.registry.colType"), t("it.registry.colDoes")]}
           rows={[
             [
               "Libraries",
               "Multi-string",
-              <>
-                Guide libraries for everyone, one <C>Name=Path</C> per line (a path alone uses the
-                folder&rsquo;s name). Each is added once its folder exists, so a synced SharePoint
-                library appears after OneDrive has downloaded it. Staff can&rsquo;t rename or remove
-                them.
-              </>,
+              rich("it.registry.libraries", {}, { format: code("Name=Path") }),
             ],
-            [
-              "DefaultLibrary",
-              "String",
-              "The library new recordings are saved to: its name as shown in Settings, or its folder.",
-            ],
+            ["DefaultLibrary", "String", t("it.registry.defaultLibrary")],
             [
               "ExcludedApps",
               "Multi-string",
-              <>
-                Program file names never recorded, such as <C>KeePass.exe</C>: no clicks or
-                screenshots in them, and their windows are blacked out of other screenshots.
-              </>,
+              rich("it.registry.excludedApps", {}, { example: code("KeePass.exe") }),
             ],
-            [
-              "BlurTerms",
-              "Multi-string",
-              "Words and phrases always suggested for blurring when they appear in a screenshot, such as internal project names.",
-            ],
-            [
-              "SensitiveFieldPatterns",
-              "Multi-string",
-              "Extra words that mark a field, command parameter or variable as sensitive, added to the built-in list (passwords, PINs, tokens, keys, codes, card and account numbers). Its value is never read, or is masked in commands.",
-            ],
+            ["BlurTerms", "Multi-string", t("it.registry.blurTerms")],
+            ["SensitiveFieldPatterns", "Multi-string", t("it.registry.sensitiveFields")],
             [
               "BrandProfiles",
               "Multi-string",
-              <>
-                Full paths to <C>.amlbrand</C> files, imported at start and updated when the
-                file&rsquo;s version is higher. Logos and uploaded fonts are inside the file, and
-                each PC keeps its own copy, so exports work with the share out of reach. A share
-                that can&rsquo;t be reached yet (no VPN) is tried again every few minutes. A brand
-                imported from the share stays read-only on that PC for good; staff can duplicate it
-                to make their own.
-              </>,
+              rich("it.registry.brandProfiles", {}, { ext: code(".amlbrand") }),
             ],
-            [
-              "DefaultPdfBrand",
-              "String",
-              "The id of the brand that PDF, Word and web page exports use unless someone picks another.",
-            ],
-            ["AppColoursBrand", "String", "The id of the brand whose colours the app itself uses."],
-            [
-              "AutoStart",
-              "DWORD",
-              "1: starts minimised at sign-in, and can't be switched off. 0: never starts with Windows. Absent: each person chooses.",
-            ],
-            [
-              "Locked",
-              "Multi-string",
-              "Settings shown read-only at their defaults: see the table below.",
-            ],
-            [
-              "DisableKeystrokeRecording",
-              "DWORD",
-              "1: \u201cRecord what\u2019s typed\u201d can\u2019t be ticked. No keys, commands, command output or typed values are read; recordings have clicks and screenshots only. It can\u2019t be forced on, and it wins over the two below.",
-            ],
-            [
-              "RecordTypingByDefault",
-              "DWORD",
-              "1: \u201cRecord what\u2019s typed\u201d starts ticked when a recording starts. 0: it starts unticked. Either way people can still change it for a recording, but not in Settings. Absent: each person chooses in Settings (unticked to begin with).",
-            ],
-            [
-              "IncludeCommandOutputByDefault",
-              "DWORD",
-              "The same for \u201cInclude command output\u201d, which only applies with \u201cRecord what\u2019s typed\u201d ticked. Output can hold personal data, so people should check it before sharing.",
-            ],
-            [
-              "ShowUnnamedTyping",
-              "DWORD",
-              "1: a step shows what was typed into something Steps couldn\u2019t name, such as a document or a box with no label. 0: the step says only \u201cType\u201d, and the author can show the text step by step. Absent: not shown, and each person chooses.",
-            ],
-            [
-              "DisableGuideLocks",
-              "DWORD",
-              "1: Lock\u2026 is hidden, so nobody can lock a guide with a password. Guides already locked stay locked. Absent: anyone who can edit a guide can lock it.",
-            ],
+            ["DefaultPdfBrand", "String", t("it.registry.defaultPdfBrand")],
+            ["AppColoursBrand", "String", t("it.registry.appColoursBrand")],
+            ["AutoStart", "DWORD", t("it.registry.autoStart")],
+            ["Locked", "Multi-string", t("it.registry.locked")],
+            ["DisableKeystrokeRecording", "DWORD", t("it.registry.disableKeystrokes")],
+            ["RecordTypingByDefault", "DWORD", t("it.registry.typingByDefault")],
+            ["IncludeCommandOutputByDefault", "DWORD", t("it.registry.outputByDefault")],
+            ["ShowUnnamedTyping", "DWORD", t("it.registry.unnamedTyping")],
+            ["DisableGuideLocks", "DWORD", t("it.registry.disableGuideLocks")],
             [
               "GuideLockRecoveryPassword",
               "String",
-              <>
-                The hash of a password that unlocks any locked guide, made as{" "}
-                <a href="#locks">Guide password locks</a> shows. Never the password itself. Absent:
-                a forgotten password can&rsquo;t be recovered.
-              </>,
+              rich("it.registry.recoveryPassword", {
+                locks: (c) => <a href="#locks">{c}</a>,
+              }),
             ],
-            [
-              "RecordPcAndLogin",
-              "DWORD",
-              "1: guides record the PC\u2019s name and the Windows login of whoever saves or locks them, shown in Properties. 0: only the person\u2019s display name. Absent: on, and each person can switch it off in Settings > Privacy.",
-            ],
+            ["RecordPcAndLogin", "DWORD", t("it.registry.pcAndLogin")],
             [
               "BlurStrength",
               "String",
-              <>
-                <C>light</C>, <C>standard</C> or <C>thorough</C>: how much Steps looks for in
-                screenshots to suggest blurring. Light finds emails, phone, card and bank numbers
-                and the always-blur words; Standard adds postcodes, National Insurance numbers,
-                names and IDs beside their labels, and the person&rsquo;s own Windows and OneDrive
-                account names; Thorough adds file names and paths. Suggestions are never blurred by
-                themselves. Absent: standard, and each person chooses.
-              </>,
+              rich(
+                "it.registry.blurStrength",
+                {},
+                { light: code("light"), standard: code("standard"), thorough: code("thorough") },
+              ),
             ],
             [
               "Language",
               "String",
-              <>
-                The app&rsquo;s language, as a code such as <C>de</C>, <C>pt-BR</C>, <C>sr-Latn</C>{" "}
-                or <C>zh-Hant</C> (the Group Policy template lists all 38 by name): its screens, the
-                words new recordings are written in, and the fixed words in exports. A code Steps
-                doesn&rsquo;t have is ignored. Absent: Windows&rsquo; display language, or English
-                if Steps doesn&rsquo;t have it, and each person chooses.
-              </>,
+              rich(
+                "it.registry.language",
+                {},
+                {
+                  de: code("de"),
+                  ptBr: code("pt-BR"),
+                  srLatn: code("sr-Latn"),
+                  zhHant: code("zh-Hant"),
+                },
+              ),
             ],
             [
               "LanguageTone",
               "String",
-              <>
-                <C>casual</C>, <C>plain</C> or <C>formal</C>: how the steps of new recordings are
-                worded. A guide can still be reworded afterwards. Absent: casual, and each person
-                chooses.
-              </>,
+              rich(
+                "it.registry.languageTone",
+                {},
+                { casual: code("casual"), plain: code("plain"), formal: code("formal") },
+              ),
             ],
-            [
-              "DisableUpdateCheck",
-              "DWORD",
-              "1: copies installed from the setup never check for updates. The MSI\u2019s copy never checks anyway.",
-            ],
+            ["DisableUpdateCheck", "DWORD", t("it.registry.disableUpdateCheck")],
           ]}
         />
         <Table
-          label="Settings that can be locked"
-          head={["In Locked", "Held at"]}
+          label={t("it.locked.tableLabel")}
+          head={[t("it.locked.colIn", { name: "Locked" }), t("it.locked.colHeld")]}
           rows={[
-            ["ScreenshotMode", "screenshots of the window clicked in"],
-            ["ScreenshotQuality", "screenshots kept at Balanced quality"],
-            ["Monitors", "all monitors recorded"],
-            ["AppSwitchSteps", "an \u201cOpen\u201d step each time someone switches apps"],
-            ["ExportFolder", "exports saved to Downloads"],
-            ["AskWhereToSave", "exports saved without asking where"],
+            ["ScreenshotMode", t("it.locked.screenshotMode")],
+            ["ScreenshotQuality", t("it.locked.screenshotQuality")],
+            ["Monitors", t("it.locked.monitors")],
+            ["AppSwitchSteps", t("it.locked.appSwitchSteps")],
+            ["ExportFolder", t("it.locked.exportFolder")],
+            ["AskWhereToSave", t("it.locked.askWhereToSave")],
             [
               "IncludeOriginals",
-              <>
-                Steps files (<C>.amlsteps</C>) never include the unblurred original screenshots
-              </>,
+              rich("it.locked.includeOriginals", {}, { ext: code(".amlsteps") }),
             ],
           ]}
         />
-        <p>To try a setting on one PC first, from PowerShell as administrator:</p>
+        <p>{t("it.registry.tryOne")}</p>
         <CodeBlock
           className=""
           wrap
@@ -559,46 +506,50 @@ New-ItemProperty -Path $key -Name ExcludedApps -PropertyType MultiString -Value 
 
       <Section id="recipes">
         <div className="grid gap-5 xl:grid-cols-2">
-          <Recipe title="A shared library in SharePoint">
-            <p>
-              Sync the SharePoint library to each PC with OneDrive, then point Steps at the synced
-              folder and make it the default. Everyone sees the same guides.
-            </p>
+          <Recipe title={t("it.recipes.sharepoint.title")}>
+            <p>{t("it.recipes.sharepoint.text")}</p>
             <CodeBlock
               className=""
               wrap
-              language="MSI properties"
+              language={msiProperties}
               code={`LIBRARIES="Team guides=%USERPROFILE%\\Contoso\\Guides - Documents" DEFAULTLIBRARY="Team guides"`}
             />
           </Recipe>
-          <Recipe title="Your brand on every export">
+          <Recipe title={t("it.recipes.brand.title")}>
             <p>
-              Make the brand in Settings &gt; Brand profiles, export it as an <C>.amlbrand</C> file,
-              and put it on a share or in a synced folder. Its id is the <C>&quot;id&quot;</C>{" "}
-              inside <C>&quot;profile&quot;</C> when you open the file in Notepad; the built-in
-              brand is <C>amluto</C>. To change it for everyone, export a new version over the same
-              file.
+              {rich(
+                "it.recipes.brand.text",
+                {},
+                {
+                  ext: code(".amlbrand"),
+                  id: code('"id"'),
+                  profile: code('"profile"'),
+                  amluto: code("amluto"),
+                },
+              )}
             </p>
             <CodeBlock
               className=""
               wrap
-              language="MSI properties"
+              language={msiProperties}
               code={`BRANDPROFILES="\\\\fileserver\\brands\\Contoso.amlbrand" DEFAULTPDFBRAND="contoso" APPCOLOURSBRAND="contoso"`}
             />
           </Recipe>
-          <Recipe title="Clicks and screenshots only">
-            <p>No keys, commands, command output or typed values are ever read.</p>
-            <CodeBlock className="" wrap language="MSI property" code="DISABLEKEYSTROKES=1" />
-          </Recipe>
-          <Recipe title="Keep secrets out of guides">
-            <p>
-              Never record your password manager or payroll app, suggest blurring client codes, and
-              treat your own field names as sensitive.
-            </p>
+          <Recipe title={t("it.recipes.clicks.title")}>
+            <p>{t("it.recipes.clicks.text")}</p>
             <CodeBlock
               className=""
               wrap
-              language="MSI properties"
+              language={t("it.code.msiProperty")}
+              code="DISABLEKEYSTROKES=1"
+            />
+          </Recipe>
+          <Recipe title={t("it.recipes.secrets.title")}>
+            <p>{t("it.recipes.secrets.text")}</p>
+            <CodeBlock
+              className=""
+              wrap
+              language={msiProperties}
               code={`EXCLUDEDAPPS="KeePass.exe;payroll.exe" BLURTERMS="CUST-;Project Falcon" SENSITIVEFIELDPATTERNS="customer reference"`}
             />
           </Recipe>
@@ -606,28 +557,9 @@ New-ItemProperty -Path $key -Name ExcludedApps -PropertyType MultiString -Value 
       </Section>
 
       <Section id="locks">
-        <p>
-          Anyone who can edit a guide can lock it with a password: guide menu &gt;{" "}
-          <strong>Lock&hellip;</strong>, or several at once from the selection bar. A locked guide
-          shows a padlock and &ldquo;Locked by&rdquo; with the person&rsquo;s name and the date.
-          Without the password nobody can change, move or delete it in Steps, including the person
-          who locked it. Anyone can still view it, export it, duplicate it, copy it to another
-          library and merge it into a new guide. The password is kept only as a salted hash
-          (PBKDF2-SHA256, 600,000 rounds) in <C>password-lock.json</C> in the guide&rsquo;s folder.
-        </p>
-        <p>
-          The lock works inside Steps only. Anyone who can write to the library&rsquo;s folder can
-          still change or delete the guide&rsquo;s files directly. Moving a guide to the Bin needs
-          the password and takes the lock off. After 10 wrong passwords, each further try waits 30
-          seconds.
-        </p>
-        <p>
-          A forgotten password can&rsquo;t be recovered unless you set a{" "}
-          <strong>recovery password</strong>, which unlocks any guide. Its use is recorded in the
-          guide&rsquo;s Properties. Make its hash on any PC with Windows PowerShell, and deploy the
-          line it prints as <C>GuideLockRecoveryPassword</C>. Keep the password itself somewhere
-          safe; Steps never needs it.
-        </p>
+        <p>{rich("it.locks.how", {}, { file: code("password-lock.json") })}</p>
+        <p>{t("it.locks.limits")}</p>
+        <p>{rich("it.locks.recovery", {}, { value: code("GuideLockRecoveryPassword") })}</p>
         <CodeBlock
           className=""
           wrap
@@ -640,171 +572,95 @@ $kdf = New-Object Security.Cryptography.Rfc2898DeriveBytes($plain, $salt, 600000
 "pbkdf2-sha256\`$600000\`$$([Convert]::ToBase64String($salt))\`$$([Convert]::ToBase64String($kdf.GetBytes(32)))"`}
         />
         <p>
-          Each guide also keeps a <C>history.json</C>: how many times it&rsquo;s been saved, who
-          created and last saved it, and its lock events. With <C>RecordPcAndLogin</C> on (the
-          default) these include the PC&rsquo;s name and Windows login. Both files stay with the
-          guide&rsquo;s folder and are never copied into duplicates or exports.
+          {rich(
+            "it.locks.history",
+            {},
+            { history: code("history.json"), record: code("RecordPcAndLogin") },
+          )}
         </p>
       </Section>
 
       <Section id="updates">
         <ul className="flex list-disc flex-col gap-3 pl-5 marker:text-accent">
-          <li>
-            <strong>The MSI never checks for updates.</strong> Deploy the newer MSI when
-            you&rsquo;re ready; it upgrades in place.
-          </li>
-          <li>
-            <strong>The setup (.exe)</strong> checks steps.amluto.com 15 seconds after opening and
-            then at most once every 20 hours. A new version downloads in the background and installs
-            the next time the app opens, never during a recording.
-          </li>
-          <li>
-            The check is a plain request for one file. It carries nothing about the person, the PC
-            or their guides, not even the app&rsquo;s version.
-          </li>
-          <li>
-            Updates are signed. The app refuses one unless the signature matches Amluto&rsquo;s key
-            and was made for exactly the version offered, so an older signed version can&rsquo;t be
-            passed off as new.
-          </li>
-          <li>
-            <C>DisableUpdateCheck</C> stops every copy on the PC checking, for when you deploy
-            versions yourself.
-          </li>
+          <li>{rich("it.updates.msi")}</li>
+          <li>{rich("it.updates.setup", {}, { site: SITE })}</li>
+          <li>{t("it.updates.request")}</li>
+          <li>{t("it.updates.signed")}</li>
+          <li>{rich("it.updates.disable", {}, { policy: code("DisableUpdateCheck") })}</li>
         </ul>
       </Section>
 
       <Section id="privacy">
-        <p>
-          There&rsquo;s no account, no analytics and no server of ours: nothing is sent to Amluto.
-          Guides are saved where people choose, on the PC or in a folder you provide.
-        </p>
+        <p>{t("it.privacy.intro")}</p>
         <Table
-          label="What Steps reads"
-          head={["What", "When", "Kept"]}
+          label={t("it.privacy.tableLabel")}
+          head={[t("it.privacy.colWhat"), t("it.privacy.colWhen"), t("it.privacy.colKept")]}
           rows={[
+            [t("it.privacy.clicks.what"), t("it.privacy.clicks.when"), t("it.privacy.clicks.kept")],
             [
-              "Clicks and a screenshot",
-              "only while recording; the recording bar is on screen the whole time",
-              "in the guide, as steps",
+              t("it.privacy.control.what"),
+              t("it.privacy.control.when"),
+              t("it.privacy.control.kept"),
             ],
+            [t("it.privacy.app.what"), t("it.privacy.app.when"), t("it.privacy.app.kept")],
+            [t("it.privacy.keys.what"), t("it.privacy.keys.when"), t("it.privacy.keys.kept")],
+            [t("it.privacy.output.what"), t("it.privacy.output.when"), t("it.privacy.output.kept")],
             [
-              "The control clicked",
-              "its name and type, read through Windows UI Automation",
-              "in the step\u2019s wording",
+              t("it.privacy.pc.what"),
+              t("it.privacy.pc.when", { name: "RecordPcAndLogin" }),
+              t("it.privacy.pc.kept"),
             ],
-            [
-              "App, window title, website",
-              "at each click and app switch; for websites only the site, never the page or query",
-              "in the step",
-            ],
-            [
-              "Keys, typed values, commands",
-              "only in a recording started with \u201cRecord what\u2019s typed\u201d ticked. It starts unticked unless the person or IT chose otherwise, and can be changed at every start. The bar shows \u201cKeys recorded\u201d, and you can switch it off",
-              "in the step, with passwords never kept and secrets in commands masked",
-            ],
-            [
-              "Command output",
-              "only when \u201cInclude command output\u201d is also ticked",
-              "in the step, secrets masked",
-            ],
-            [
-              "PC name and Windows login",
-              "when a guide is saved or locked, unless switched off in Settings or by RecordPcAndLogin",
-              "in the guide\u2019s history, shown in its Properties; never in exports",
-            ],
-            [
-              "Text in screenshots",
-              "read on the PC by Windows\u2019 own text recognition, to find details to blur",
-              "a cache in app data, never in guides or exports",
-            ],
+            [t("it.privacy.ocr.what"), t("it.privacy.ocr.when"), t("it.privacy.ocr.kept")],
           ]}
         />
-        <p>
-          Password and sensitive fields are never read. Clicks in Steps&rsquo; own windows and in
-          excluded apps are ignored. Logs never contain typed values, commands, text from
-          screenshots or screenshots.
-        </p>
+        <p>{t("it.privacy.never")}</p>
       </Section>
 
       <Section id="files">
         <Table
-          label="Where things are kept"
-          head={["Folder", "What"]}
+          label={t("it.files.tableLabel")}
+          head={[t("it.files.colFolder"), t("it.files.colWhat")]}
           rows={[
-            [
-              <C key="1">Documents\Steps</C>,
-              "the default library of guides, plus any libraries you add",
-            ],
-            [
-              <C key="2">%APPDATA%\Amluto\Steps</C>,
-              "settings, brands, the text-recognition cache, and recordings not yet saved (removed once saved or discarded)",
-            ],
-            [<C key="3">%LOCALAPPDATA%\com.amluto.steps\logs</C>, "logs, kept 30 days"],
-            [
-              <C key="4">%LOCALAPPDATA%\com.amluto.steps\support</C>,
-              "support files, only when someone makes one to send us",
-            ],
-            [
-              <C key="5">Steps data</C>,
-              "the portable program keeps all of the above in this folder beside itself instead",
-            ],
+            [<C key="1">Documents\Steps</C>, t("it.files.documents")],
+            [<C key="2">%APPDATA%\Amluto\Steps</C>, t("it.files.appdata")],
+            [<C key="3">%LOCALAPPDATA%\com.amluto.steps\logs</C>, t("it.files.logs")],
+            [<C key="4">%LOCALAPPDATA%\com.amluto.steps\support</C>, t("it.files.support")],
+            [<C key="5">Steps data</C>, t("it.files.portable")],
           ]}
         />
       </Section>
 
       <Section id="special">
-        <p>
-          <strong>Windows running as administrator.</strong> Windows doesn&rsquo;t let a normal app
-          see clicks or control names inside them. When one is in front, the recording bar says so,
-          and <C>Ctrl+Alt+Shift+S</C> still takes a screenshot as a step. To record admin tools
-          fully, run Steps as administrator for that recording only.
-        </p>
-        <p>
-          <strong>Remote desktops</strong> (Remote Desktop, Citrix, Azure Virtual Desktop). From the
-          local PC a remote session is only a picture, so steps read &ldquo;Click in&rdquo; the
-          session window. Install Steps inside the session for proper steps.
-        </p>
-        <p>
-          <strong>SmartScreen.</strong> The installers aren&rsquo;t code-signed yet, so Windows may
-          warn when someone runs one by hand. Deployment tools install the MSI without that prompt.
-          Check the SHA-256 of any download with <C>Get-FileHash</C> against the ones on the{" "}
-          <a href="/#download">download section</a>.
-        </p>
+        <p>{rich("it.special.admin", {}, { shortcut: code("Ctrl+Alt+Shift+S") })}</p>
+        <p>{rich("it.special.remote")}</p>
+        <p>{rich("it.special.smartscreen", downloadLink, { command: code("Get-FileHash") })}</p>
       </Section>
 
       <Section id="uninstall">
         <CodeBlock
           className=""
           wrap
-          language="Command Prompt (as administrator)"
+          language={cmdAdmin}
           code={`msiexec /x ${msi} /quiet /norestart`}
         />
-        <p>
-          Uninstalling removes the program and the settings the MSI wrote. Guides stay in their
-          libraries, and each person&rsquo;s <C>%APPDATA%\Amluto\Steps</C> folder stays until you
-          delete it.
-        </p>
+        <p>{rich("it.uninstall.text", {}, { folder: code("%APPDATA%\\Amluto\\Steps") })}</p>
       </Section>
 
       <Section id="linux">
+        <p>{rich("it.linux.intro")}</p>
         <p>
-          A beta of the desktop app for Linux, for <strong>X11 sessions</strong> (Wayland
-          doesn&rsquo;t let an app see clicks in other apps: Steps says so and offers the way to an
-          X11 session, or use Steps for Chrome). It records clicks, fields and screenshots as on
-          Windows, and names what&rsquo;s clicked through the desktop&rsquo;s accessibility
-          interface (AT-SPI).
+          {rich("it.linux.install", downloadLink, {
+            deb: code(".deb"),
+            tesseract: code("tesseract-ocr"),
+            policy: code("DisableUpdateCheck"),
+          })}
         </p>
         <p>
-          <strong>Install</strong> the <C>.deb</C> (Ubuntu, Debian and derivatives) or run the
-          AppImage (any distribution), from the <a href="/#download">download section</a>. The{" "}
-          <C>.deb</C> recommends <C>tesseract-ocr</C>, which suggested blurs use. The beta looks for
-          updates as the Windows setup does; <C>DisableUpdateCheck</C> in the policy file stops it.
-        </p>
-        <p>
-          <strong>Policy</strong> is a JSON file only root can write,{" "}
-          <C>/etc/amluto-steps/policy.json</C>, with the registry&rsquo;s value names. Programs are
-          named without <C>.exe</C>:
+          {rich(
+            "it.linux.policy",
+            {},
+            { path: code("/etc/amluto-steps/policy.json"), exe: code(".exe") },
+          )}
         </p>
         <CodeBlock
           className=""
@@ -820,17 +676,16 @@ $kdf = New-Object Security.Cryptography.Rfc2898DeriveBytes($plain, $salt, 600000
 }`}
         />
         <p>
-          Each person&rsquo;s settings and recordings are in <C>~/.local/share/com.amluto.steps</C>;
-          guides are in <C>~/Documents/Steps</C> unless a library is chosen elsewhere.
+          {rich(
+            "it.linux.folders",
+            {},
+            { data: code("~/.local/share/com.amluto.steps"), guides: code("~/Documents/Steps") },
+          )}
         </p>
       </Section>
 
       <Section id="help">
-        <p>
-          Email <a href="mailto:steps@amluto.com">steps@amluto.com</a>. In the app, Settings &gt;
-          About &gt; Get help makes a support file with the logs, with names and folders taken out,
-          for someone to attach.
-        </p>
+        <p>{rich("it.help.text", {}, { email })}</p>
       </Section>
     </>
   );
@@ -840,13 +695,13 @@ export function ItGuide() {
   return (
     <DocPage
       header={<Header />}
-      sections={SECTIONS}
+      sections={sections()}
       aside={
         <a
           href={POLICY_ZIP}
           className="mt-6 inline-flex items-center gap-1.5 px-3 text-sm font-semibold text-accent hover:underline"
         >
-          Policy templates
+          {t("it.aside.templates")}
           <ArrowRight size={14} weight="bold" aria-hidden="true" />
         </a>
       }

@@ -157,7 +157,7 @@ export function useBulkActions(context: {
     if (!library || !libraryId) return;
     const from = libraryId;
     setBusy(true);
-    let outcome: Outcome<LibraryGuideSummary> | null = null;
+    let outcome: Outcome<LibraryGuideSummary>;
     try {
       outcome = await each(from, guides, true, (guide) => moveGuide(library, from, guide.id, to));
       const moved = outcome;
@@ -174,7 +174,7 @@ export function useBulkActions(context: {
     } finally {
       setBusy(false);
     }
-    if (outcome?.locked.length)
+    if (outcome.locked.length)
       await offerLocked(
         from,
         outcome.locked,
@@ -218,7 +218,7 @@ export function useBulkActions(context: {
     )
       return;
     setBusy(true);
-    let left: LibraryGuideSummary[] = [];
+    let left: LibraryGuideSummary[];
     try {
       const outcome = await each(from, guides, true, (guide) => library.trashGuide(from, guide.id));
       left = outcome.locked;

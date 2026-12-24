@@ -1,6 +1,6 @@
-# tauri-winres 0.3.6, patched
+# tauri-winres 0.3.7, patched
 
-Upstream: https://github.com/tauri-apps/winres (MIT, see `LICENSE`), version 0.3.6 from crates.io.
+Upstream: https://github.com/tauri-apps/winres (MIT, see `LICENSE`), version 0.3.7 from crates.io (copied again for Tauri 2.13, 20/12/2026).
 
 **The only change:** `WindowsResource::new()` in `src/lib.rs` also sets `InternalName` and
 `OriginalFilename` (the package name, plus `.exe`), which upstream leaves empty. Tauri's build

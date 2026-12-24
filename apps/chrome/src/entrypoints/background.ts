@@ -6,7 +6,7 @@ import { runCommands, type Command } from "../recorder/commands";
 import type { PageFacts, PageInput, PagePointer } from "../recorder/engine";
 import { navigationCause } from "../recorder/navigation-cause";
 import { desktopLink, RETRY_ALARM } from "../desktop/chrome";
-import { engine } from "../recorder/chrome";
+import { engine, visits } from "../recorder/chrome";
 import { frameClicks, type FrameSender } from "../recorder/frames";
 import { firefox } from "../browser";
 
@@ -37,6 +37,7 @@ function fromPage(message: PageMessage, sender: chrome.runtime.MessageSender) {
     title: tab.title ?? "",
     url: tab.url ?? "",
     frameUrl: top ? undefined : frameSite(message.origin, sender),
+    visit: visits.current(tab.id, tab.url),
   };
   switch (message.type) {
     case "page:pointer":
@@ -123,10 +124,12 @@ export default defineBackground(() => {
     if (alarm.name === RETRY_ALARM) desktopLink.retry();
   });
 
+  chrome.tabs.onRemoved.addListener((tabId) => visits.closed(tabId));
   if (firefox()) {
     // No webNavigation here: the engine guesses from clicks and typing on the page.
     chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
       if (!change.url || tab.windowId === undefined) return;
+      visits.address(tabId, change.url);
       void engine.navigated({
         tabId,
         windowId: tab.windowId,
@@ -139,6 +142,7 @@ export default defineBackground(() => {
     const cause = navigationCause(() => Date.now());
     chrome.webNavigation.onCommitted.addListener((details) => {
       if (details.frameId !== 0) return;
+      visits.arrived(details.tabId);
       const how = cause(details.tabId, details.transitionType, details.transitionQualifiers);
       void chrome.tabs.get(details.tabId).then(
         (tab) =>

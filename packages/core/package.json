@@ -1,11 +1,12 @@
 {
   "name": "@amluto-steps/core",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "GPL-3.0-or-later",
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./languages": "./src/languages.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

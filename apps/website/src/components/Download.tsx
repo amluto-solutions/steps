@@ -27,6 +27,9 @@ import {
   useReleaseState,
   type ReleaseFile,
 } from "../release";
+import { localHref, rich, siteLanguage, t } from "../i18n";
+import { ThemedImg } from "../theme/ThemedImg";
+import { LanguagePicker } from "./LanguagePicker";
 import { Reveal, SUPPORT_URL } from "./shared";
 
 /**
@@ -43,7 +46,8 @@ const LISTINGS: {
 } = {
   // Amluto.Steps 1.0.0 merged into microsoft/winget-pkgs (#445938) on 24/11/2026.
   winget: true,
-  store: null,
+  // Published on the Microsoft Store (1.0.3) on 03/12/2026.
+  store: "https://apps.microsoft.com/detail/9P6K3W69FX1J",
   chrome: null,
   // Published on Edge Add-ons on 25/11/2026.
   edge: "https://microsoftedge.microsoft.com/addons/detail/animhefbejdjnbcadofikjijcllhmmdp",
@@ -68,7 +72,7 @@ function Checksum({ file, label }: { file: ReleaseFile; label: string }) {
         </code>
         <button
           type="button"
-          aria-label={`Copy the SHA-256 of ${file.name}`}
+          aria-label={t("download.copySha", { name: file.name })}
           onClick={() => {
             void navigator.clipboard?.writeText(hash).then(() => {
               setCopied(true);
@@ -82,7 +86,7 @@ function Checksum({ file, label }: { file: ReleaseFile; label: string }) {
           ) : (
             <Copy size={15} aria-hidden="true" />
           )}
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("common.copied") : t("common.copy")}
         </button>
       </div>
     </div>
@@ -119,7 +123,7 @@ function CopyCommand({ command }: { command: string }) {
   return (
     <button
       type="button"
-      aria-label={`Copy the command ${command}`}
+      aria-label={t("download.copyCommand", { command })}
       onClick={() => {
         void navigator.clipboard?.writeText(command).then(() => {
           setCopied(true);
@@ -133,7 +137,7 @@ function CopyCommand({ command }: { command: string }) {
       ) : (
         <Copy size={17} aria-hidden="true" />
       )}
-      {copied ? "Copied" : "Copy command"}
+      {copied ? t("common.copied") : t("download.copyCommandButton")}
     </button>
   );
 }
@@ -156,11 +160,13 @@ function MainDownload({
   href,
   file,
   label,
+  icon: Icon = DownloadSimple,
   children,
 }: {
   href: string;
   file: string | null;
   label: string;
+  icon?: typeof WindowsLogo;
   children: ReactNode;
 }) {
   return (
@@ -170,7 +176,7 @@ function MainDownload({
         className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-center text-base font-semibold text-accent-ink transition-transform hover:-translate-y-0.5 active:scale-[0.98] sm:w-auto sm:whitespace-nowrap"
         {...(file ? { download: file } : {})}
       >
-        <DownloadSimple size={20} weight="bold" aria-hidden="true" />
+        <Icon size={20} weight="bold" aria-hidden="true" />
         {label}
       </a>
       <p className="text-sm text-muted">{children}</p>
@@ -179,10 +185,10 @@ function MainDownload({
 }
 
 /** Built and submitted, but not live until the store or winget's moderators approve it. */
-const waiting = (
+const waiting = () => (
   <span className="inline-flex h-10 items-center gap-2 rounded-full bg-accent-soft px-4 text-sm font-semibold whitespace-nowrap text-accent">
     <Hourglass size={16} weight="duotone" aria-hidden="true" />
-    Waiting for its listing
+    {t("download.waiting")}
   </span>
 );
 
@@ -203,12 +209,13 @@ export function Download() {
     state.kind === "loading" ? (
       <span className="inline-block h-4 w-48 animate-pulse rounded-full bg-surface-2 align-middle" />
     ) : release ? (
-      <>
-        Version {release.version}
-        {release.published ? `, released ${release.published}` : ""}
-      </>
+      release.published ? (
+        t("download.versionReleased", { version: release.version, date: release.published })
+      ) : (
+        t("download.version", { version: release.version })
+      )
     ) : (
-      "The latest version is on GitHub."
+      t("download.versionLatest")
     );
 
   // Arrow keys move between the tabs, as in any tab list; Home and End go to the ends.
@@ -235,7 +242,7 @@ export function Download() {
   const checksums =
     release &&
     (platform === "windows"
-      ? [release.setup, release.portable, release.msi]
+      ? [release.portable, release.setup, release.msi]
       : platform === "linux" && release.linux
         ? [release.linux.deb, release.linux.appImage]
         : []);
@@ -243,78 +250,59 @@ export function Download() {
   // Under the main download, beside the other ways to get Steps: what the browser and Windows may
   // say about an unsigned installer and how to keep it (03/10/2026: people were told to delete
   // it), and each file's SHA-256 to check it by. On a phone they come after the other ways.
-  const check = (
-    <div className="flex flex-col gap-5 self-start lg:col-start-1 lg:row-start-2">
-      <div className="flex gap-3 rounded-xl bg-accent-soft p-4 text-sm leading-relaxed">
-        <Info
-          size={20}
-          weight="duotone"
-          className="mt-0.5 shrink-0 text-accent"
-          aria-hidden="true"
-        />
-        {platform === "windows" ? (
-          <div className="flex min-w-0 flex-col gap-2">
-            <p className="font-semibold">Your browser or Windows may warn you</p>
-            <p>
-              Steps is new and its installers aren&rsquo;t signed yet, so Edge, Chrome and Windows
-              don&rsquo;t know them. The warning is about the file being new, not about anything
-              found in it
-              {release?.setup.sha256 ? (
-                <>
-                  {" "}
-                  (
-                  <a
-                    className="font-semibold text-accent hover:underline"
-                    href={`https://www.virustotal.com/gui/file/${release.setup.sha256}`}
-                  >
-                    see the setup&rsquo;s virus scan
-                  </a>
-                  )
-                </>
-              ) : null}
-              . To keep it:
-            </p>
-            <ul className="flex list-disc flex-col gap-1 pl-5">
-              <li>
-                <strong>Edge:</strong> next to the download, choose <strong>&hellip;</strong>, then{" "}
-                <strong>Keep</strong>, <strong>Show more</strong> and <strong>Keep anyway</strong>.
-              </li>
-              <li>
-                <strong>Chrome:</strong> choose <strong>Keep</strong>.
-              </li>
-              <li>
-                <strong>Windows</strong>, when you open it: <strong>More info</strong>, then{" "}
-                <strong>Run anyway</strong>.
-              </li>
-            </ul>
-            <p>
-              To check a file first, compare its hash with the one below: in PowerShell,{" "}
-              <code className="font-mono text-[13px]">Get-FileHash</code> followed by the
-              file&rsquo;s name. Every file, the source code and the open-source notices are on{" "}
-              <a
-                className="font-semibold text-accent hover:underline"
-                href={releasePage(release?.version)}
-              >
-                the release&rsquo;s GitHub page
-              </a>
-              .
-            </p>
-          </div>
-        ) : (
+  const releaseLink = (c: ReactNode) => (
+    <a className="font-semibold text-accent hover:underline" href={releasePage(release?.version)}>
+      {c}
+    </a>
+  );
+  const warning = (
+    <div className="flex gap-3 rounded-xl bg-accent-soft p-4 text-sm leading-relaxed">
+      <Info size={20} weight="duotone" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+      {platform === "windows" ? (
+        <div className="flex min-w-0 flex-col gap-2">
+          <p className="font-semibold">{t("download.warning.title")}</p>
+          <p>{t("download.warning.stores")}</p>
           <p>
-            To check a file first, compare its hash with the one below:{" "}
-            <code className="font-mono text-[13px]">sha256sum</code> followed by the file&rsquo;s
-            name. Every file, the source code and the open-source notices are on{" "}
-            <a
-              className="font-semibold text-accent hover:underline"
-              href={releasePage(release?.version)}
-            >
-              the release&rsquo;s GitHub page
-            </a>
-            .
+            {release?.setup.sha256
+              ? rich("download.warning.unsignedScan", {
+                  scan: (c) => (
+                    <a
+                      className="font-semibold text-accent hover:underline"
+                      href={`https://www.virustotal.com/gui/file/${release.setup.sha256}`}
+                    >
+                      {c}
+                    </a>
+                  ),
+                })
+              : t("download.warning.unsigned")}
           </p>
-        )}
-      </div>
+          <ul className="flex list-disc flex-col gap-1 pl-5">
+            <li>{rich("download.warning.keepEdge")}</li>
+            <li>{rich("download.warning.keepChrome")}</li>
+            <li>{rich("download.warning.keepWindows")}</li>
+          </ul>
+          <p>
+            {rich(
+              "download.warning.checkWindows",
+              { release: releaseLink },
+              { command: <code className="font-mono text-[13px]">Get-FileHash</code> },
+            )}
+          </p>
+        </div>
+      ) : (
+        <p>
+          {rich(
+            "download.warning.checkLinux",
+            { release: releaseLink },
+            { command: <code className="font-mono text-[13px]">sha256sum</code> },
+          )}
+        </p>
+      )}
+    </div>
+  );
+  // On Windows they sit in three columns across the panel (03/12/2026).
+  const hashes = (
+    <>
       {state.kind === "loading" && (
         <div className="flex flex-col gap-2" aria-hidden="true">
           <span className="h-4 w-40 animate-pulse rounded-full bg-surface-2" />
@@ -322,12 +310,22 @@ export function Download() {
         </div>
       )}
       {checksums && checksums.length > 0 && (
-        <div className="grid gap-x-5 gap-y-4">
+        <div className={`grid gap-x-5 gap-y-4 ${platform === "windows" ? "md:grid-cols-3" : ""}`}>
           {checksums.map((file) => (
-            <Checksum key={file.name} file={file} label={`SHA-256 of ${file.name}`} />
+            <Checksum
+              key={file.name}
+              file={file}
+              label={t("download.sha256Of", { name: file.name })}
+            />
           ))}
         </div>
       )}
+    </>
+  );
+  const check = (
+    <div className="flex flex-col gap-5 self-start lg:col-start-1 lg:row-start-2">
+      {warning}
+      {hashes}
     </div>
   );
 
@@ -336,15 +334,12 @@ export function Download() {
       <Reveal className="ring-panel mx-auto max-w-5xl overflow-hidden rounded-[var(--radius-panel)]">
         <div className="flex flex-col gap-6 px-6 pt-8 sm:px-8 md:px-12 md:pt-12">
           <h2 id="download-title" className="font-display text-4xl font-semibold tracking-tight">
-            Download Steps
+            {t("download.title")}
           </h2>
-          <p className="text-lg leading-relaxed text-muted">
-            Free and open source, in 38 languages: for Windows 11 on 64-bit PCs, for Linux, and in
-            Chrome, Edge and Firefox.
-          </p>
+          <p className="text-lg leading-relaxed text-muted">{t("download.intro")}</p>
           <div
             role="tablist"
-            aria-label="Choose your system"
+            aria-label={t("download.chooseSystem")}
             className="flex gap-1 overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-line)]"
           >
             {PLATFORMS.map((item, index) => {
@@ -371,7 +366,7 @@ export function Download() {
                     aria-hidden="true"
                     className="hidden sm:block"
                   />
-                  {item.label}
+                  {item.id === "browsers" ? t("download.platform.browsers") : item.label}
                 </button>
               );
             })}
@@ -386,77 +381,117 @@ export function Download() {
         >
           {platform === "windows" && (
             <>
-              <div className="lg:col-start-1 lg:row-start-1">
-                <MainDownload
-                  href={release?.setup.url ?? releasePage()}
-                  file={release?.setup.name ?? null}
-                  label="Download for Windows (.exe)"
-                >
-                  The setup .exe: installs Steps for you, no admin rights needed.
-                  <br />
-                  {version}
-                </MainDownload>
-              </div>
-              <ul className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-                <Option
-                  icon={TerminalWindow}
-                  title="winget"
-                  body={
-                    <>
-                      For the Windows Package Manager:{" "}
-                      <code className="font-mono text-[13px] text-ink">{WINGET_COMMAND}</code>. Add{" "}
-                      <code className="font-mono text-[13px] text-ink">--scope machine</code> to
-                      install it for everyone on the PC.
-                    </>
-                  }
-                >
-                  {LISTINGS.winget ? <CopyCommand command={WINGET_COMMAND} /> : waiting}
-                </Option>
-                <Option
-                  icon={Storefront}
-                  title="Microsoft Store"
-                  body="Installed and kept up to date by the Store, with no warnings from Windows."
-                >
+              {/* Left: the Store, then the other ways that need nothing from IT. Right: the
+                  files to download, with what the browser may say about them. The hashes go
+                  across the bottom (03/12/2026). */}
+              <div className="flex flex-col gap-10 lg:col-start-1 lg:row-start-1">
+                <div>
+                  {/* The Store by default (03/12/2026): it has no certificate warnings, and it
+                      keeps Steps up to date. The setup .exe is with the other ways. */}
                   {LISTINGS.store ? (
-                    <a href={LISTINGS.store} className={secondary}>
-                      <Storefront size={17} weight="bold" aria-hidden="true" />
-                      Get it from the Store
-                    </a>
+                    <MainDownload
+                      href={LISTINGS.store}
+                      file={null}
+                      label={t("download.store.button")}
+                      icon={Storefront}
+                    >
+                      {t("download.store.body")}
+                      <br />
+                      {version}
+                    </MainDownload>
                   ) : (
-                    waiting
+                    <MainDownload
+                      href={release?.setup.url ?? releasePage()}
+                      file={release?.setup.name ?? null}
+                      label={t("download.setupMain.button")}
+                    >
+                      {t("download.setupMain.body")}
+                      <br />
+                      {version}
+                    </MainDownload>
                   )}
-                </Option>
-                <Option
-                  icon={Lightning}
-                  title="Portable"
-                  body="Runs without installing, from any folder or a USB stick, and keeps its data in a folder beside it. It can update itself once you switch on Update automatically."
-                >
-                  <a
-                    href={release?.portable.url ?? releasePage()}
-                    className={secondary}
-                    {...(release ? { download: release.portable.name } : {})}
+                </div>
+                <div>
+                  {LISTINGS.store && (
+                    <h3 className="mb-5 font-display text-xl font-semibold">
+                      {t("download.alternatives")}
+                    </h3>
+                  )}
+                  <ul>
+                    <Option
+                      icon={TerminalWindow}
+                      title="winget"
+                      body={rich(
+                        "download.winget.body",
+                        {},
+                        {
+                          command: (
+                            <code className="font-mono text-[13px] text-ink">{WINGET_COMMAND}</code>
+                          ),
+                          scope: (
+                            <code className="font-mono text-[13px] text-ink">--scope machine</code>
+                          ),
+                        },
+                      )}
+                    >
+                      {LISTINGS.winget ? <CopyCommand command={WINGET_COMMAND} /> : waiting()}
+                    </Option>
+                    <Option
+                      icon={Lightning}
+                      title={t("download.portable")}
+                      body={t("download.portable.body")}
+                    >
+                      <a
+                        href={release?.portable.url ?? releasePage()}
+                        className={secondary}
+                        {...(release ? { download: release.portable.name } : {})}
+                      >
+                        <DownloadSimple size={17} weight="bold" aria-hidden="true" />
+                        {t("download.portable")}
+                      </a>
+                    </Option>
+                  </ul>
+                </div>
+              </div>
+              <div className="flex flex-col gap-8 self-start lg:col-start-2 lg:row-start-1">
+                {/* In one column this list follows Portable: a line between them, as between
+                    the other rows, and no gap above it. */}
+                <ul className="-mt-10 border-t border-line pt-5 lg:mt-0 lg:border-t-0 lg:pt-0">
+                  {LISTINGS.store && (
+                    <Option
+                      icon={WindowsLogo}
+                      title={t("download.setupExe")}
+                      body={t("download.setupExe.body")}
+                    >
+                      <a
+                        href={release?.setup.url ?? releasePage()}
+                        className={secondary}
+                        {...(release ? { download: release.setup.name } : {})}
+                      >
+                        <DownloadSimple size={17} weight="bold" aria-hidden="true" />
+                        {t("download.setupExe")}
+                      </a>
+                    </Option>
+                  )}
+                  <Option
+                    icon={Buildings}
+                    title={t("download.msi.title")}
+                    body={t("download.msi.body")}
                   >
-                    <DownloadSimple size={17} weight="bold" aria-hidden="true" />
-                    Portable
-                  </a>
-                </Option>
-                <Option
-                  icon={Buildings}
-                  title="MSI, for IT"
-                  body="Silent installs for everyone, with settings for Group Policy and Intune."
-                >
-                  <span className="flex flex-wrap gap-2">
-                    <a href={release?.msi.url ?? releasePage()} className={secondary}>
-                      <DownloadSimple size={17} weight="bold" aria-hidden="true" />
-                      MSI
-                    </a>
-                    <a href="/it/" className={secondary}>
-                      IT guide
-                    </a>
-                  </span>
-                </Option>
-              </ul>
-              {check}
+                    <span className="flex flex-wrap gap-2">
+                      <a href={release?.msi.url ?? releasePage()} className={secondary}>
+                        <DownloadSimple size={17} weight="bold" aria-hidden="true" />
+                        MSI
+                      </a>
+                      <a href={localHref("/it/")} className={secondary}>
+                        {t("common.footer.itGuide")}
+                      </a>
+                    </span>
+                  </Option>
+                </ul>
+                {warning}
+              </div>
+              <div className="flex flex-col gap-5 lg:col-span-2 lg:row-start-2">{hashes}</div>
             </>
           )}
 
@@ -467,19 +502,15 @@ export function Download() {
                   <MainDownload
                     href={release.linux.deb.url}
                     file={release.linux.deb.name}
-                    label="Download for Linux (.deb)"
+                    label={t("download.linux.button")}
                   >
-                    A beta, for X11 sessions on Ubuntu, Debian and most other distributions.
+                    {t("download.linux.body")}
                     <br />
                     {version}
                   </MainDownload>
                 </div>
                 <ul className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-                  <Option
-                    icon={LinuxLogo}
-                    title="AppImage"
-                    body="One file that runs on most distributions without installing. Make it executable, then run it."
-                  >
+                  <Option icon={LinuxLogo} title="AppImage" body={t("download.appImage.body")}>
                     <a
                       href={release.linux.appImage.url}
                       className={secondary}
@@ -494,7 +525,7 @@ export function Download() {
               </>
             ) : (
               <p className="text-muted">
-                {state.kind === "loading" ? version : "The Linux beta is coming soon."}
+                {state.kind === "loading" ? version : t("download.linux.soon")}
               </p>
             ))}
 
@@ -503,43 +534,38 @@ export function Download() {
           {platform === "browsers" && (
             <>
               <div className="flex flex-col gap-3">
-                <p className="text-lg leading-relaxed">
-                  Record in the browser, for when installing an app isn&rsquo;t an option.
-                </p>
-                <p className="text-sm leading-relaxed text-muted">
-                  Guides stay in the browser on your computer, or in Chrome and Edge in a OneDrive
-                  or SharePoint folder your team shares, and export the same way as from the app.
-                </p>
+                <p className="text-lg leading-relaxed">{t("download.browsers.lead")}</p>
+                <p className="text-sm leading-relaxed text-muted">{t("download.browsers.note")}</p>
               </div>
               <ul>
-                <Option icon={GoogleChromeLogo} title="Chrome" body="From the Chrome Web Store.">
+                <Option icon={GoogleChromeLogo} title="Chrome" body={t("download.chrome.body")}>
                   {LISTINGS.chrome ? (
                     <a href={LISTINGS.chrome} className={secondary}>
                       <GoogleChromeLogo size={17} weight="bold" aria-hidden="true" />
-                      Add to Chrome
+                      {t("download.addTo", { browser: "Chrome" })}
                     </a>
                   ) : (
-                    waiting
+                    waiting()
                   )}
                 </Option>
-                <Option icon={Browser} title="Edge" body="From Microsoft Edge Add-ons.">
+                <Option icon={Browser} title="Edge" body={t("download.edge.body")}>
                   {LISTINGS.edge ? (
                     <a href={LISTINGS.edge} className={secondary}>
                       <Browser size={17} weight="bold" aria-hidden="true" />
-                      Add to Edge
+                      {t("download.addTo", { browser: "Edge" })}
                     </a>
                   ) : (
-                    waiting
+                    waiting()
                   )}
                 </Option>
-                <Option icon={Browser} title="Firefox" body="From Firefox Add-ons.">
+                <Option icon={Browser} title="Firefox" body={t("download.firefox.body")}>
                   {LISTINGS.firefox ? (
                     <a href={LISTINGS.firefox} className={secondary}>
                       <Browser size={17} weight="bold" aria-hidden="true" />
-                      Add to Firefox
+                      {t("download.addTo", { browser: "Firefox" })}
                     </a>
                   ) : (
-                    waiting
+                    waiting()
                   )}
                 </Option>
               </ul>
@@ -572,51 +598,53 @@ function GitHubPanel() {
               className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-accent"
             >
               <Star size={16} weight="fill" className="text-accent" aria-hidden="true" />
-              {github.stars === 1 ? "1 star" : `${github.stars.toLocaleString("en-GB")} stars`}
+              {/* One form for every count: languages have up to six plural forms (19/12/2026). */}
+              {t("download.github.stars", { count: github.stars.toLocaleString(siteLanguage()) })}
             </a>
           )}
-          <span>Free software under the GNU GPL, version 3 or later.</span>
+          <span>{t("download.github.license")}</span>
         </p>
-        <p className="text-sm leading-relaxed text-muted">
-          Read the code, report a problem, suggest a change, or star the repository so more people
-          find Steps.
-        </p>
+        <p className="text-sm leading-relaxed text-muted">{t("download.github.intro")}</p>
         <span className="flex flex-wrap gap-2">
           <a href={`${REPOSITORY_URL}/issues`} className={secondary}>
-            Report a problem
+            {t("download.github.issues")}
           </a>
           <a href={`${REPOSITORY_URL}/releases`} className={secondary}>
-            Every release
+            {t("download.github.releases")}
           </a>
         </span>
       </div>
       <div className="flex min-w-0 flex-col gap-4">
-        <h3 className="font-display text-lg font-semibold">Build it yourself</h3>
-        <p className="text-sm leading-relaxed text-muted">
-          On Windows 11 you need Node.js 24, Rust and Visual Studio&rsquo;s C++ build tools. Then,
-          in the repository:
-        </p>
+        <h3 className="font-display text-lg font-semibold">{t("download.github.build.title")}</h3>
+        <p className="text-sm leading-relaxed text-muted">{t("download.github.build.needs")}</p>
         <pre className="overflow-x-auto rounded-xl border border-line bg-page px-4 py-3 font-mono text-[13px] leading-relaxed">
           <code>
-            {
-              "npm install\nnpm run dev              # the app, with hot reload\nnpm run tauri -- build   # the installers"
-            }
+            {`npm install\nnpm run dev              # ${t("download.github.build.dev")}\nnpm run tauri -- build   # ${t("download.github.build.installers")}`}
           </code>
         </pre>
         <p className="text-sm leading-relaxed text-muted">
-          Linux and the browser extension build from the same code.{" "}
-          <a
-            className="font-semibold text-accent hover:underline"
-            href={`${REPOSITORY_URL}#building-it-yourself`}
-          >
-            The README has every step
-          </a>
-          .
+          {rich("download.github.build.other", {
+            readme: (c) => (
+              <a
+                className="font-semibold text-accent hover:underline"
+                href={`${REPOSITORY_URL}#building-it-yourself`}
+              >
+                {c}
+              </a>
+            ),
+          })}
         </p>
       </div>
     </>
   );
 }
+
+/**
+ * The company's legal line, as on amluto.com: English in every language (22/12/2026), so it is
+ * not one of the translated texts.
+ */
+const LEGAL_LINE =
+  "Amluto Solutions Ltd. Registered in England and Wales, company number 17345588. VAT number GB 526043906. Registered office: Truwood House, Queens Lane, Bromfield Industrial Estate, Mold, Flintshire CH7 1XB.";
 
 export function Footer() {
   return (
@@ -625,37 +653,47 @@ export function Footer() {
         <a
           href="https://amluto.com"
           className="w-fit rounded-sm transition-opacity hover:opacity-80"
-          aria-label="Amluto (amluto.com)"
+          aria-label={t("common.footer.amluto")}
         >
-          <picture>
-            <source srcSet={logoWhite} media="(prefers-color-scheme: dark)" />
-            <img src={logoColour} alt="" width={112} height={24} className="h-5 w-auto" />
-          </picture>
+          <ThemedImg
+            light={logoColour}
+            dark={logoWhite}
+            alt=""
+            width={112}
+            height={24}
+            className="h-5 w-auto"
+          />
         </a>
-        <span className="flex-1">
-          &copy; 2026 Amluto Solutions Ltd. Free software under the GPL-3.0.
-        </span>
-        <nav aria-label="Footer" className="flex flex-wrap gap-6">
-          <a className="hover:text-ink" href="/help/">
-            Help
+        <span className="flex-1">{t("common.footer.copyright")}</span>
+        <nav aria-label={t("common.footer.label")} className="flex flex-wrap items-center gap-6">
+          <a className="hover:text-ink" href={localHref("/help/")}>
+            {t("common.nav.help")}
           </a>
-          <a className="hover:text-ink" href="/it/">
-            IT guide
+          <a className="hover:text-ink" href={localHref("/it/")}>
+            {t("common.footer.itGuide")}
           </a>
           <a className="hover:text-ink" href="https://privacy.amluto.com/">
-            Privacy policy
+            {t("common.footer.privacy")}
           </a>
           <a className="hover:text-ink" href={REPOSITORY_URL}>
-            Source code
+            {t("common.footer.source")}
           </a>
           <a className="hover:text-ink" href={SUPPORT_URL}>
-            Support Steps
+            {t("common.footer.support")}
           </a>
           <a className="hover:text-ink" href="mailto:steps@amluto.com">
             steps@amluto.com
           </a>
+          <LanguagePicker />
         </nav>
       </div>
+      <p
+        lang="en"
+        dir="ltr"
+        className="mx-auto max-w-7xl px-4 pb-8 text-xs leading-relaxed text-muted md:px-8"
+      >
+        {LEGAL_LINE}
+      </p>
     </footer>
   );
 }

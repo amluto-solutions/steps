@@ -25,7 +25,14 @@ import {
 import logoColour from "../assets/logo/logo-horizontal-colour.svg";
 import logoWhite from "../assets/logo/logo-horizontal-white.svg";
 import stepsMark from "../assets/logo/steps-mark.svg";
+import { localHref, siteLanguage, t } from "../i18n";
 import { SHOWCASE } from "../showcase";
+import { ThemedImg } from "../theme/ThemedImg";
+import { ThemeToggle } from "../theme/ThemeToggle";
+import { useFitBar } from "./fitBar";
+import { LanguagePicker } from "./LanguagePicker";
+import { MoreMenu } from "./MoreMenu";
+import { sectionLinks } from "./sections";
 import { Aurora, DownloadButton, GitHubButton, Shot, SupportButton } from "./shared";
 
 /** The steps in the showcase guide. */
@@ -34,6 +41,8 @@ const STEPS_IN_GUIDE = 4;
 export function Nav() {
   // How far down the page the reader is, as a line under the bar (follows the scroll, no timer).
   const { scrollYProgress } = useScroll();
+  const bar = useRef<HTMLElement>(null);
+  useFitBar(bar);
   return (
     <header className="sticky top-0 z-10 border-b border-line/60 bg-page/80 backdrop-blur-md">
       <motion.div
@@ -42,58 +51,60 @@ export function Nav() {
         className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[linear-gradient(90deg,var(--brand-blue),var(--brand-cyan))]"
       />
       <nav
-        aria-label="Main"
-        className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:gap-8 md:px-8"
+        ref={bar}
+        aria-label={t("common.nav.label")}
+        className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 max-[480px]:gap-2 max-[480px]:px-3 md:gap-8 md:px-8 xl:gap-4"
       >
-        <a href="/" className="flex shrink-0 items-center gap-2" aria-label="Steps home">
+        <a
+          href={localHref("/")}
+          className="flex shrink-0 items-center gap-2"
+          aria-label={t("common.nav.home")}
+        >
           <img src={stepsMark} alt="" width={28} height={28} className="size-7" />
           <span className="font-display text-xl font-semibold tracking-tight">Steps</span>
           <span className="hidden items-center gap-1 text-xs text-muted sm:flex">
-            by
-            <picture>
-              <source srcSet={logoWhite} media="(prefers-color-scheme: dark)" />
-              <img src={logoColour} alt="Amluto" width={66} height={14} className="h-3 w-auto" />
-            </picture>
+            {t("common.nav.by")}
+            <ThemedImg
+              light={logoColour}
+              dark={logoWhite}
+              alt="Amluto"
+              width={66}
+              height={14}
+              className="h-3 w-auto"
+            />
           </span>
         </a>
-        {/* In the page's order, so following the links never jumps back up (02/10/2026). */}
-        <ul className="hidden items-center gap-7 text-sm text-muted md:flex">
-          <li>
-            <a className="hover:text-ink" href="/#how">
-              How it works
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-ink" href="/#features">
-              Features
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-ink" href="/#exports">
-              Exports
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-ink" href="/#new">
-              New in 1.0
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-ink" href="/help/">
-              Help
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-ink" href="/it/">
-              For IT
-            </a>
-          </li>
+        {/* In the page's order, so following the links never jumps back up (02/10/2026). From
+            1280 px only: with the language picker, and German or Japanese labels, the bar ran out
+            of room below that (19/12/2026); the "⋮" menu and the footer have the same links. */}
+        <ul
+          data-fit="3"
+          className="hidden shrink-0 items-center gap-4 text-sm whitespace-nowrap text-muted xl:flex"
+        >
+          {sectionLinks().map((link) => (
+            <li key={link.href}>
+              <a className="hover:text-ink" href={link.href}>
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
         <span className="flex-1" />
-        <span className="flex items-center gap-2">
-          <GitHubButton />
-          <SupportButton />
+        {/* Download matters most, then Support; "⋮" is always last. The others leave the bar when
+            it is full (fitBar.ts), in the order of their numbers (22/12/2026). */}
+        <span className="flex shrink-0 items-center gap-2 max-[480px]:gap-1.5">
+          <span data-fit="2" className="contents">
+            <LanguagePicker compact />
+          </span>
+          <span data-fit="1" className="contents">
+            <GitHubButton />
+          </span>
+          <span data-fit="4" className="contents">
+            <ThemeToggle />
+          </span>
           <DownloadButton />
+          <SupportButton />
+          <MoreMenu />
         </span>
       </nav>
     </header>
@@ -195,7 +206,12 @@ function StepFeed() {
     );
     return () => window.clearInterval(timer);
   }, [reduce, inView]);
-  const language = SHOWCASE[reduce ? 0 : feed.run % SHOWCASE.length] ?? SHOWCASE[0];
+  // The page's own language first where the showcase has it (19/12/2026), then the rest in turn.
+  const start = Math.max(
+    0,
+    SHOWCASE.findIndex((item) => item.code === siteLanguage()),
+  );
+  const language = SHOWCASE[reduce ? start : (start + feed.run) % SHOWCASE.length] ?? SHOWCASE[0];
   if (!language) return null;
   const recorded = reduce ? 3 : Math.min(feed.count, STEPS_IN_GUIDE);
   const shown = language.steps.casual
@@ -288,9 +304,9 @@ export function Hero() {
           >
             <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-xs text-accent-ink">
               <Sparkle size={12} weight="fill" aria-hidden="true" />
-              New
+              {t("hero.badge.new")}
             </span>
-            Steps 1.0, in 38 languages
+            {t("hero.badge.text")}
             <ArrowRight
               size={14}
               weight="bold"
@@ -302,16 +318,15 @@ export function Hero() {
             {...(reduce ? {} : rise(0.06))}
             className="font-display text-5xl leading-[1.05] font-semibold tracking-tight md:text-6xl"
           >
-            Do it once.
+            {t("hero.title.first")}
             <br />
-            <span className="text-accent">Get the guide.</span>
+            <span className="text-accent">{t("hero.title.second")}</span>
           </motion.h1>
           <motion.p
             {...(reduce ? {} : rise(0.12))}
             className="max-w-[34ch] text-lg leading-relaxed text-muted"
           >
-            Steps turns each click into a step with a screenshot, worded in your language and ready
-            to tidy, brand and share.
+            {t("hero.lead")}
           </motion.p>
           <motion.div {...(reduce ? {} : rise(0.24))} className="flex flex-wrap items-center gap-3">
             <DownloadButton size="lg" />
@@ -319,7 +334,7 @@ export function Hero() {
               href="#exports"
               className="group inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-base font-semibold whitespace-nowrap transition-colors hover:border-accent hover:text-accent"
             >
-              Try the live demo
+              {t("hero.demo")}
               <ArrowRight
                 size={18}
                 weight="bold"
@@ -342,13 +357,7 @@ export function Hero() {
             transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="shot"
           >
-            <Shot
-              name="editor"
-              eager
-              width={2880}
-              height={1800}
-              alt="The Steps editor: a guide's steps down the left, and the first step's screenshot with its click highlighted and the drawing tools above it."
-            />
+            <Shot name="editor" eager width={2880} height={1800} alt={t("hero.shot.editor")} />
           </motion.div>
           <motion.div
             initial={reduce ? false : { opacity: 0, x: -40 }}
@@ -361,7 +370,7 @@ export function Hero() {
               eager
               width={1018}
               height={160}
-              alt="The recording bar: Recording, 14 steps, Keys recorded, with Capture now, Pause and Stop."
+              alt={t("hero.shot.recorderBar")}
             />
           </motion.div>
           <StepFeed />

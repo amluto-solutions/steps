@@ -21,6 +21,23 @@ Intune, every registry value, updates, and what the app records. It restates
 them. The build publishes the ADMX and ADML from `apps/desktop/policy` beside it, singly and as a
 zip laid out as `PolicyDefinitions` (`vite.config.ts`), so the download always matches the commit.
 
+## Light and dark
+
+The header's switch (`src/theme/`) is the app's: the picture, the CSS and the spreading circle come from
+`packages/ui/src/theme/`. The site follows the device until the switch is used; a choice is
+`<html data-theme>`, kept in localStorage, and forgotten once it matches the device. `boot.js` runs
+inline before the first paint, allowed by its hash in the CSP. Pictures use `ThemedImg`, not
+`<picture media>`, so they follow the switch. The motion plays with reduced motion on too, on purpose
+(as in our CRM: many phones report it). The live demo (`public/demo`) is the exporter's page and
+follows the device by its own CSS.
+
+## The header
+
+Its end is always language, GitHub, the switch, Download, Support and "⋮", in that order. The "⋮" menu
+(`components/MoreMenu.tsx`) holds everything, on every page and width. What doesn't fit leaves the bar
+(`components/fitBar.ts`, measured, as the words differ by language): GitHub first, then language, the
+section links and the switch. Download, Support and "⋮" stay.
+
 ## Pictures
 
 Every picture is the real app, never a mock-up:

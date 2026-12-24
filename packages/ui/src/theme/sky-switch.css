@@ -1,0 +1,137 @@
+/*
+ * The light/dark switch's picture and the reveal, shared by the app (styles.css imports this) and
+ * steps.amluto.com. Plain CSS with no tokens, so it needs neither app's theme. Reduced motion is
+ * left to whoever imports it: the app stills both (styles.css), the website plays them on purpose.
+ */
+
+/*
+ * Switching light and dark (ThemeSwitch): the new theme spreads out in a circle from the switch
+ * over the old one, blurred at first and sharpening as it grows. The View Transition API takes the
+ * two pictures; data-theme-reveal is on <html> only while one runs, so nothing else is affected.
+ * 150% of the reference radius reaches the far corner from anywhere on the screen.
+ */
+html[data-theme-reveal]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-reveal]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-reveal 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at var(--theme-reveal-origin, 50% 50%));
+    filter: blur(8px);
+  }
+  to {
+    clip-path: circle(150% at var(--theme-reveal-origin, 50% 50%));
+    filter: blur(0);
+  }
+}
+
+/*
+ * The light/dark switch: a day sky with a sun and clouds that turns into a night sky with a moon
+ * and stars (the CRM's switch). It keeps its own colours in both themes on purpose: it's a picture
+ * of the two modes, not part of the brand.
+ */
+.sky-switch {
+  --sky-h: 1.625rem;
+  --sky-pad: 0.1875rem;
+  --sky-orb: calc(var(--sky-h) - 2 * var(--sky-pad));
+  position: relative;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: var(--sky-h);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #73bbff, #a2d1fd);
+  box-shadow: 0 0 0 1.5px #cde7ff;
+  transition: box-shadow 0.5s ease;
+}
+.sky-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to top, #2b3347, #181d27);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.sky-switch[data-dark] {
+  box-shadow: 0 0 0 1.5px #4b5264;
+}
+.sky-switch[data-dark]::before {
+  opacity: 1;
+}
+.sky-switch-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.sky-switch-cloud {
+  position: absolute;
+  fill: #fff;
+  transition: transform 0.5s ease;
+}
+.sky-switch-cloud-back {
+  width: 70%;
+  right: -14%;
+  bottom: -18%;
+  opacity: 0.75;
+}
+.sky-switch-cloud-front {
+  width: 58%;
+  right: 12%;
+  bottom: -38%;
+  transition-duration: 0.7s;
+}
+.sky-switch[data-dark] .sky-switch-cloud {
+  transform: translate(110%, 20%);
+}
+.sky-switch-stars {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 50%;
+  height: 100%;
+  fill: #dee5f3;
+  transform: translateY(110%);
+  transition: transform 0.5s ease;
+}
+.sky-switch[data-dark] .sky-switch-stars {
+  transform: translateY(0);
+}
+.sky-switch-orb {
+  position: absolute;
+  top: var(--sky-pad);
+  left: var(--sky-pad);
+  width: var(--sky-orb);
+  height: var(--sky-orb);
+  border-radius: 50%;
+  background-color: #ffc187;
+  box-shadow:
+    0 0 5px #ffc187,
+    0 0 9px #ffc18768,
+    inset -1px -1px 3px #ffab5c;
+  transition: all 0.5s ease;
+}
+/* The moon's shadowed face: sun-coloured, so invisible, until it's night. */
+.sky-switch-orb::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background-color: #ffc187;
+  transition: background-color 0.5s ease;
+}
+.sky-switch[data-dark] .sky-switch-orb {
+  left: calc(100% - var(--sky-orb) - var(--sky-pad));
+  background-color: #dee5f3;
+  box-shadow: 0 0 12px #dee5f3;
+}
+.sky-switch[data-dark] .sky-switch-orb::after {
+  background-color: #565c6b;
+}

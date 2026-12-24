@@ -108,7 +108,7 @@ const app = createPipeServer((socket) => {
 // The host, registered for Chromium only, as the app registers it for Chrome and Edge.
 const HOST_KEY = "HKCU\\Software\\Chromium\\NativeMessagingHosts\\com.amluto.steps";
 const reg = (...args) => execFileSync("reg.exe", args, { encoding: "utf8", stdio: "pipe" });
-let previous = null;
+let previous;
 try {
   previous = /REG_SZ\s+(.+)/.exec(reg("query", HOST_KEY, "/ve"))?.[1]?.trim() ?? null;
 } catch {

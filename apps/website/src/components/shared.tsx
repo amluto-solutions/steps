@@ -2,6 +2,8 @@ import { Check, Coffee, Copy, DownloadSimple, GithubLogo } from "@phosphor-icons
 import { motion, useReducedMotion } from "motion/react";
 import { useState, type PointerEvent, type ReactNode } from "react";
 
+import { localHref, t } from "../i18n";
+import { ThemedImg } from "../theme/ThemedImg";
 /** Slow light in the brand's colours behind a section (the section must be `relative isolate`). */
 export function Aurora() {
   return (
@@ -45,18 +47,16 @@ export function Shot({
   eager?: boolean;
 }) {
   return (
-    <picture>
-      <source srcSet={shot(name, "dark")} media="(prefers-color-scheme: dark)" />
-      <img
-        src={shot(name, "light")}
-        alt={alt}
-        width={width}
-        height={height}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        className={`block h-auto w-full ${className}`}
-      />
-    </picture>
+    <ThemedImg
+      light={shot(name, "light")}
+      dark={shot(name, "dark")}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className={`block h-auto w-full ${className}`}
+    />
   );
 }
 
@@ -80,23 +80,21 @@ export function ShotCrop({
       className={`relative overflow-hidden ${className}`}
       style={{ aspectRatio: `${area.w * 2880} / ${area.h * 1800}` }}
     >
-      <picture>
-        <source srcSet={shot(name, "dark")} media="(prefers-color-scheme: dark)" />
-        <img
-          src={shot(name, "light")}
-          alt={alt}
-          width={2880}
-          height={1800}
-          loading="lazy"
-          decoding="async"
-          className="absolute h-auto max-w-none"
-          style={{
-            width: `${10000 / area.w}%`,
-            left: `${(-area.x * 100) / area.w}%`,
-            top: `${(-area.y * 100) / area.h}%`,
-          }}
-        />
-      </picture>
+      <ThemedImg
+        light={shot(name, "light")}
+        dark={shot(name, "dark")}
+        alt={alt}
+        width={2880}
+        height={1800}
+        loading="lazy"
+        decoding="async"
+        className="absolute h-auto max-w-none"
+        style={{
+          width: `${10000 / area.w}%`,
+          left: `${(-area.x * 100) / area.w}%`,
+          top: `${(-area.y * 100) / area.h}%`,
+        }}
+      />
     </div>
   );
 }
@@ -111,13 +109,15 @@ export function ShotCrop({
  */
 export const SUPPORT_URL = "https://buymeacoffee.com/amluto";
 
+export const GITHUB_URL = "https://github.com/amluto-solutions/steps";
+
 /** The repository, as an icon in the menu bar (03/10/2026). */
 export function GitHubButton() {
   return (
     <a
-      href="https://github.com/amluto-solutions/steps"
-      aria-label="Steps on GitHub"
-      title="Steps on GitHub"
+      href={GITHUB_URL}
+      aria-label={t("common.github")}
+      title={t("common.github")}
       className="inline-grid size-10 place-items-center rounded-full border border-line transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-accent active:scale-[0.98]"
     >
       <GithubLogo size={19} weight="bold" aria-hidden="true" />
@@ -125,16 +125,16 @@ export function GitHubButton() {
   );
 }
 
-/** Beside Download in the menu, as Handy's "donate" is: the words from a small phone up. */
+/** Beside Download in the menu, as Handy's "donate" is: the icon alone below 768 px. */
 export function SupportButton() {
   return (
     <a
       href={SUPPORT_URL}
-      aria-label="Support Steps on Buy Me a Coffee"
+      aria-label={t("common.support.label")}
       className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-3 text-sm font-semibold whitespace-nowrap transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-accent active:scale-[0.98] sm:px-4"
     >
       <Coffee size={17} weight="bold" className="text-accent" aria-hidden="true" />
-      <span className="hidden min-[400px]:inline">Support</span>
+      <span className="hidden md:inline">{t("common.support.short")}</span>
     </a>
   );
 }
@@ -142,11 +142,18 @@ export function SupportButton() {
 export function DownloadButton({ size = "md" }: { size?: "md" | "lg" }) {
   return (
     <a
-      href="/#download"
+      href={localHref("/#download")}
       className={`inline-flex items-center gap-2 rounded-full bg-accent font-semibold whitespace-nowrap text-accent-ink transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-10px_var(--accent)] active:translate-y-0 active:scale-[0.98] ${size === "lg" ? "h-12 px-6 text-base" : "h-10 px-4 text-sm"}`}
     >
-      <DownloadSimple size={size === "lg" ? 20 : 17} weight="bold" aria-hidden="true" />
-      Download
+      {/* The header's has no icon on the narrowest phones: with the switch beside it, long words
+          such as German's need the room. */}
+      <DownloadSimple
+        size={size === "lg" ? 20 : 17}
+        weight="bold"
+        aria-hidden="true"
+        className={size === "md" ? "max-[400px]:hidden" : ""}
+      />
+      {t("common.download")}
     </a>
   );
 }
@@ -197,7 +204,7 @@ export function CodeBlock({
         <span className="font-semibold tracking-wide text-[#8fb3d9]">{language}</span>
         <button
           type="button"
-          aria-label={`Copy the ${language}`}
+          aria-label={t("common.copyThe", { name: language })}
           onClick={() => {
             void navigator.clipboard?.writeText(code).then(() => {
               setCopied(true);
@@ -211,7 +218,7 @@ export function CodeBlock({
           ) : (
             <Copy size={14} aria-hidden="true" />
           )}
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("common.copied") : t("common.copy")}
         </button>
       </div>
       <pre

@@ -68,8 +68,10 @@ const browser = await puppeteer.launch({
   headless: true,
   // Since Firefox 138 the driver may only run scripts in privileged pages, such as the
   // extension's own moz-extension:// pages, when Firefox is started with this (Firefox 158 on
-  // 25/11/2026: "System access is required" without it).
+  // 25/11/2026: "System access is required" without it). Firefox 162 no longer knows the flag and
+  // asks for the environment variable (23/12/2026).
   args: ["--remote-allow-system-access"],
+  env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" },
   extraPrefsFirefox: {
     "extensions.webextensions.uuids": JSON.stringify({ "steps@amluto.com": UUID }),
   },

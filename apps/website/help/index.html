@@ -5,18 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark light" />
-    <title>Help: using Steps</title>
-    <meta
-      name="description"
-      content="How to record a guide with Steps, edit it, keep private things out, export it and share a library, plus keyboard shortcuts and accessibility."
-    />
-    <meta property="og:title" content="Steps help" />
-    <meta
-      property="og:description"
-      content="Record, edit, blur, export and share guides with Steps."
-    />
+    <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08101d" media="(prefers-color-scheme: dark)" />
+    <!-- theme-boot: the stored light or dark choice, before the first paint (vite.config.ts) -->
+    <title>{{t:meta.title}}</title>
+    <meta name="description" content="{{t:meta.description}}" />
+    <meta property="og:title" content="{{t:meta.ogTitle}}" />
+    <meta property="og:description" content="{{t:meta.ogDescription}}" />
     <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://steps.amluto.com/help/" />
+    <meta property="og:url" content="{{url}}" />
+    {{alternates}}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=steps" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=steps" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=steps" />
@@ -24,10 +22,7 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <p class="noscript">
-        The Steps help page needs JavaScript. For help, email
-        <a href="mailto:steps@amluto.com">steps@amluto.com</a>.
-      </p>
+      <p class="noscript">{{t:meta.noscript}}</p>
     </noscript>
     <script type="module" src="/src/help/main.tsx"></script>
   </body>

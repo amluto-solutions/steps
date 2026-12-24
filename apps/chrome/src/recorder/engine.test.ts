@@ -18,6 +18,8 @@ let saved: unknown;
 let kept: { image: Blob; lines: unknown[] }[];
 /** A tab that's no longer in front when its screenshot would be taken. */
 const behind = 9;
+/** A tab whose page is changing: Chrome refuses the screenshot. */
+const leaving = 10;
 
 const tab: PageFacts = {
   tabId: 4,
@@ -34,8 +36,9 @@ const make = async (reuseSaved = false) => {
       saved = structuredClone(value);
       return Promise.resolve();
     },
-    screenshot: (_windowId, tabId, original) => {
+    screenshot: ({ tabId }, original) => {
       if (tabId === behind) return Promise.resolve(null);
+      if (tabId === leaving) return Promise.reject(new Error("image readback failed"));
       shots += 1;
       originals.push(original);
       return Promise.resolve({ image: new Blob(["png"]), width: 1920, height: 1080 });
@@ -196,12 +199,32 @@ describe("the Chrome recorder", () => {
     expect(recordingFactSchema.safeParse(facts[0]).success).toBe(true);
   });
 
-  it("leaves out a click whose tab was switched away from before its screenshot", async () => {
-    await engine.start("Switched", { keys: false, excluded: [], sensitive: [] });
-    await engine.pointer({ ...tab, tabId: behind }, pointer);
-    const { sessionId } = await engine.getState();
-    expect(await log.facts(sessionId as string)).toEqual([]);
-    expect(shots).toBe(0);
+  it.each([
+    ["the tab was switched away from, as by a link that opens a new one", behind],
+    ["the page is changing, as by a link to another site (#151)", leaving],
+  ])("keeps a click without a picture when %s", async (_why, tabId) => {
+    await engine.start("No picture", { keys: false, excluded: [], sensitive: [] });
+    await engine.pointer({ ...tab, tabId }, { ...pointer, text: [] });
+    clock += 100;
+    await engine.pointer(tab, pointer);
+    const { sessionId, stepCount } = await engine.getState();
+    const facts = await log.facts(sessionId as string);
+    for (const fact of facts) recordingFactSchema.parse(fact);
+    expect(facts.map((fact) => fact.record)).toMatchObject([
+      { target: button, capture: { image: null }, clickPct: null, elementPct: null },
+      { target: button, capture: { width: 1920 }, clickPct: { x: 50, y: 50 } },
+    ]);
+    expect(stepCount).toBe(2);
+    expect(shots).toBe(1);
+    expect(kept).toEqual([]);
+  });
+
+  it("never reuses a screenshot of the page before for a click on the next one", async () => {
+    await engine.start("Next page", { keys: false, excluded: [], sensitive: [] });
+    await engine.pointer({ ...tab, visit: 1 }, pointer);
+    clock += 200;
+    await engine.pointer({ ...tab, visit: 2 }, pointer);
+    expect(shots).toBe(2);
   });
 
   it("takes screenshots at the quality the recording started with", async () => {

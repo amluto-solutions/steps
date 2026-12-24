@@ -11,18 +11,18 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "jszip": "^3.10.2",
-    "puppeteer-core": "^25.18.1",
+    "puppeteer-core": "^25.19.0",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.5"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
-    "@fontsource/jost": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "motion": "^14.14.0",
     "react": "^19.3.1",

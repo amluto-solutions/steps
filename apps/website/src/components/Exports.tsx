@@ -10,6 +10,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 
+import { t } from "../i18n";
 import { Reveal, Shot } from "./shared";
 
 interface Format {
@@ -21,62 +22,55 @@ interface Format {
   points: string[];
 }
 
-const formats: Format[] = [
+/** Built when rendering: the words load before the first render, not before the modules run. */
+const allFormats = (): Format[] => [
   {
     id: "web",
-    label: "Web page",
+    label: t("exports.web.label"),
     icon: Globe,
-    headline: "A guide that plays itself",
-    body: "One HTML file that walks through each step: the pointer moves to the next click and typing appears as it was typed. It opens in any browser, with no internet needed, and in the reader’s own language when the guide has it.",
-    points: [
-      "Play, pause and speed",
-      "Works with a keyboard and a screen reader",
-      "Prints as a plain list",
-    ],
+    headline: t("exports.web.headline"),
+    body: t("exports.web.body"),
+    points: [t("exports.web.point1"), t("exports.web.point2"), t("exports.web.point3")],
   },
   {
     id: "pdf",
-    label: "PDF",
+    label: t("exports.pdf.label"),
     icon: FilePdf,
-    headline: "Ready to print or attach",
-    body: "Your brand's cover, fonts and colours, with each step's screenshot and wording. One step to a page, steps that follow on, or two to a page, with a contents page and a document-control page (version, owner, review date) if you want them. More languages makes one file for each.",
+    headline: t("exports.pdf.headline"),
+    body: t("exports.pdf.body"),
     points: [
-      "Tagged for screen readers",
-      "A4 or US Letter",
-      "Coloured tip and warning boxes",
-      "Fonts for every language",
+      t("exports.pdf.point1"),
+      t("exports.pdf.point2"),
+      t("exports.pdf.point3"),
+      t("exports.pdf.point4"),
     ],
   },
   {
     id: "word",
-    label: "Word",
+    label: t("exports.word.label"),
     icon: FileDoc,
-    headline: "Edit it further in Word",
-    body: "A .docx with real headings and a numbered list of steps, so it drops into your own documents and reads properly with a screen reader. The same contents and document-control pages are there if you want them.",
-    points: [
-      "Alt text on every screenshot",
-      "Your logo on the cover",
-      "Headings for the navigation pane",
-    ],
+    headline: t("exports.word.headline"),
+    body: t("exports.word.body", { extension: ".docx" }),
+    points: [t("exports.word.point1"), t("exports.word.point2"), t("exports.word.point3")],
   },
   {
     id: "copy",
-    label: "Copy and paste",
+    label: t("exports.copy.label"),
     icon: ClipboardText,
-    headline: "Straight into an email",
-    body: "Copies the whole guide with its screenshots, ready to paste into Outlook, Teams, a SharePoint page or Confluence.",
-    points: ["Screenshots stay in place", "Steps stay numbered", "No file to send"],
+    headline: t("exports.copy.headline"),
+    body: t("exports.copy.body"),
+    points: [t("exports.copy.point1"), t("exports.copy.point2"), t("exports.copy.point3")],
   },
   {
     id: "amlsteps",
-    label: "Steps file",
+    label: t("exports.amlsteps.label"),
     icon: Package,
-    headline: "Hand it to a colleague",
-    body: "The whole guide in one file, for someone else to open and edit in their own Steps. Unblurred originals stay out unless you choose to include them.",
+    headline: t("exports.amlsteps.headline"),
+    body: t("exports.amlsteps.body"),
     points: [
-      "Steps, notes and blur kept",
-      "Unsafe or damaged files refused on import",
-      "Import from the library",
+      t("exports.amlsteps.point1"),
+      t("exports.amlsteps.point2"),
+      t("exports.amlsteps.point3"),
     ],
   },
 ];
@@ -88,6 +82,7 @@ const formats: Format[] = [
 export function Exports() {
   const reduce = useReducedMotion();
   const base = useId();
+  const formats = allFormats();
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = formats[selected] ?? formats[0];
@@ -110,13 +105,13 @@ export function Exports() {
             id="exports-title"
             className="font-display text-4xl leading-[1.1] font-semibold tracking-tight md:text-5xl"
           >
-            One guide, five ways to share it.
+            {t("exports.title")}
           </h2>
         </Reveal>
 
         <div
           role="tablist"
-          aria-label="Export formats"
+          aria-label={t("exports.tabs.label")}
           className="mt-10 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]"
         >
           {formats.map((format, index) => {
@@ -187,7 +182,7 @@ export function Exports() {
                     rel="noopener"
                     className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-ink active:scale-[0.98] md:hidden"
                   >
-                    Open the live demo
+                    {t("exports.demo.open")}
                     <ArrowSquareOut size={18} weight="bold" aria-hidden="true" />
                   </a>
                   <a
@@ -196,7 +191,7 @@ export function Exports() {
                     rel="noopener"
                     className="mt-7 hidden items-center gap-2 font-semibold text-accent hover:underline md:inline-flex"
                   >
-                    Open the demo on its own
+                    {t("exports.demo.openOwn")}
                     <ArrowSquareOut size={17} weight="bold" aria-hidden="true" />
                   </a>
                 </>
@@ -208,7 +203,7 @@ export function Exports() {
             <div className="shot hidden md:block">
               <iframe
                 src={__DEMO_URL__}
-                title="A real interactive web page made by Steps: how a guide is made"
+                title={t("exports.demo.title")}
                 loading="lazy"
                 allowFullScreen
                 className="block h-[560px] w-full bg-surface md:h-[640px]"
@@ -220,7 +215,7 @@ export function Exports() {
                 name="export-review"
                 width={2880}
                 height={1800}
-                alt="The check before exporting: every screenshot as it will be exported, a checklist, and the brand, page size and layout."
+                alt={t("exports.shot.review")}
               />
             </div>
           )}

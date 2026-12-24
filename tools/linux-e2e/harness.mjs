@@ -128,7 +128,13 @@ export function harness(name) {
       }
     };
     if (running()) {
-      execFileSync("pkill", ["-x", "amluto-steps"]);
+      // It can quit on its own between pgrep and pkill (the driver's session just ended), and
+      // pkill then fails with nothing to stop (20/12/2026): either way, it isn't running.
+      try {
+        execFileSync("pkill", ["-x", "amluto-steps"]);
+      } catch {
+        // Already gone.
+      }
       await waitFor("Steps to quit", () => !running(), 10_000);
     }
   }

@@ -40,7 +40,14 @@ interface Stored {
   /** Screenshots at "Original" quality: lossless, at the tab's full size. */
   original: boolean;
   /** The last screenshot, reused for a click too soon after it for Chrome to take another. */
-  last: { tabId: number; at: number; image: string; width: number; height: number } | null;
+  last: {
+    tabId: number;
+    visit?: number | undefined;
+    at: number;
+    image: string;
+    width: number;
+    height: number;
+  } | null;
   /** The site each tab was last seen on, so only a change of site is a step. */
   origins: Record<string, string>;
   /** When each tab last had a click or typing on its page (Firefox's guess at a followed link). */
@@ -94,6 +101,8 @@ export interface PageFacts {
   url: string;
   /** A frame's own address, when it happened in one: an excluded site stays so in a frame. */
   frameUrl?: string | undefined;
+  /** Which page the tab was showing as it happened (`visits.ts`). */
+  visit?: number;
 }
 
 /** A pointer going down in a page: sent before the click has any effect. */
@@ -123,11 +132,11 @@ export interface EngineDeps {
   save(state: Stored): Promise<void>;
   /**
    * The visible part of a window's active tab: a WebP within 2560 pixels, or lossless at full
-   * size when `original`. Null when `tabId` isn't the active tab.
+   * size when `original`. Null when the tab isn't in front or has gone to another page; it
+   * rejects when the browser can't take one, as while the page changes.
    */
   screenshot(
-    windowId: number,
-    tabId: number,
+    where: Pick<PageFacts, "windowId" | "tabId" | "visit">,
     original: boolean,
   ): Promise<{ image: Blob; width: number; height: number } | null>;
   /** Starts or stops the capture script in pages. */
@@ -337,12 +346,17 @@ export function createEngine(deps: EngineDeps) {
         // An excluded site: nothing about the click is kept, and no screenshot is taken.
         if (excluded(facts, value.excluded)) return;
         const now = deps.now();
-        let shot = value.last;
-        if (!shot || shot.tabId !== facts.tabId || now - shot.at >= CAPTURE_GAP_MS) {
-          const taken = await deps.screenshot(facts.windowId, facts.tabId, value.original);
-          // The tab was switched away from before the screenshot: the click is left out, as it
-          // would be shown on another tab's picture.
-          if (!taken) return;
+        const { last } = value;
+        let shot =
+          last?.tabId === facts.tabId &&
+          last.visit === facts.visit &&
+          now - last.at < CAPTURE_GAP_MS
+            ? last
+            : null;
+        // No picture when the click itself moved on, to another page or tab, before one could be
+        // taken: the step is kept without one, never lost or shown on the next page's (#151).
+        const taken = shot ? null : await deps.screenshot(facts, value.original).catch(() => null);
+        if (taken) {
           const name = `${newId()}.webp`;
           await deps.journal.putImage(
             value.sessionId,
@@ -356,6 +370,7 @@ export function createEngine(deps: EngineDeps) {
           if (pointer.text) await deps.keepText(taken.image, pointer.text).catch(() => undefined);
           shot = {
             tabId: facts.tabId,
+            visit: facts.visit,
             at: now,
             image: name,
             width: taken.width,
@@ -363,21 +378,22 @@ export function createEngine(deps: EngineDeps) {
           };
         }
         await record(
-          { ...value, last: shot, acted: { ...value.acted, [String(facts.tabId)]: now } },
+          { ...value, last: shot ?? last, acted: { ...value.acted, [String(facts.tabId)]: now } },
           {
             kind: "pageClick",
             id: value.sequence + 1,
             tickMs: now,
             page: page(facts),
             capture: {
-              image: shot.image,
-              width: shot.width,
-              height: shot.height,
+              image: shot?.image ?? null,
+              // The format wants a size; with no picture nothing is measured by it.
+              width: shot?.width ?? 1,
+              height: shot?.height ?? 1,
               scale: pointer.scale,
             },
             target: pointer.target,
-            clickPct: pointer.clickPct,
-            elementPct: pointer.elementPct,
+            clickPct: shot ? pointer.clickPct : null,
+            elementPct: shot ? pointer.elementPct : null,
           },
           true,
         );

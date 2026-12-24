@@ -1,29 +1,30 @@
 import { ArrowsClockwise, IdentificationCard, ShieldCheck, WifiSlash } from "@phosphor-icons/react";
 import { useInView } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { rich, t } from "../i18n";
 import { Reveal, Shot } from "./shared";
 
-const promises = [
+const promises = () => [
   {
     icon: IdentificationCard,
-    title: "No account",
-    body: "Nothing to sign up for. Install it and record.",
+    title: t("story.account.title"),
+    body: t("story.account.body"),
   },
   {
     icon: WifiSlash,
-    title: "Works offline",
-    body: "Recording, editing and exporting need no connection.",
+    title: t("story.offline.title"),
+    body: t("story.offline.body"),
   },
   {
     icon: ShieldCheck,
-    title: "Nothing sent to us",
-    body: "Guides, screenshots and settings never leave your computer.",
+    title: t("story.sent.title"),
+    body: t("story.sent.body"),
   },
   {
     icon: ArrowsClockwise,
-    title: "Signed updates",
-    body: "It only goes online to ask for a new version, and checks its signature.",
+    title: t("story.updates.title"),
+    body: t("story.updates.body"),
   },
 ];
 
@@ -47,15 +48,12 @@ export function Offline() {
             id="offline-title"
             className="max-w-[14ch] font-display text-4xl leading-[1.1] font-semibold tracking-tight md:text-6xl"
           >
-            Your screenshots stay on <span className="text-accent">your PC.</span>
+            {rich("story.title", { accent: (c) => <span className="text-accent">{c}</span> })}
           </h2>
-          <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-muted">
-            Steps saves only where you tell it to: this PC, or a OneDrive or SharePoint folder your
-            team already uses.
-          </p>
+          <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-muted">{t("story.intro")}</p>
         </Reveal>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {promises.map((item, index) => (
+          {promises().map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
               <div className="h-full rounded-[var(--radius-panel)] border border-line bg-[var(--tile-glass)] p-6 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <span className="brand-chip">
@@ -75,47 +73,32 @@ export function Offline() {
 interface Chapter {
   id: string;
   title: string;
-  body: ReactNode;
+  body: string;
   shot: string;
   alt: string;
 }
 
-const chapters: Chapter[] = [
+const chapters = (): Chapter[] => [
   {
     id: "record",
-    title: "Record",
-    body: (
-      <>
-        Press New recording and do the task as you normally would. Each click becomes a step with a
-        screenshot and plain wording, like &lsquo;Click &ldquo;Save&rdquo;&rsquo;.
-      </>
-    ),
+    title: t("story.record.title"),
+    body: t("story.record.body"),
     shot: "library",
-    alt: "The Steps library: guides as cards with their first screenshot, tags down the left, and New recording at the top.",
+    alt: t("story.record.alt"),
   },
   {
     id: "tidy",
-    title: "Tidy up",
-    body: (
-      <>
-        Reword steps, add notes and coloured boxes, draw arrows and crop. Emails, phone numbers and
-        names are found in the screenshots, and Blur all hides them in one go.
-      </>
-    ),
+    title: t("story.tidy.title"),
+    body: t("story.tidy.body"),
     shot: "editor",
-    alt: "The editor, with the drawing tools, Blur all and Export along the top.",
+    alt: t("story.tidy.alt"),
   },
   {
     id: "share",
-    title: "Share",
-    body: (
-      <>
-        See every screenshot as it will look, pick a brand and a language, and export to PDF, Word
-        or a web page. A checklist names anything still to check first.
-      </>
-    ),
+    title: t("story.share.title"),
+    body: t("story.share.body"),
     shot: "export-review",
-    alt: "The check before exporting: every screenshot as it will be exported, with a checklist and the brand and page options.",
+    alt: t("story.share.alt"),
   },
 ];
 
@@ -171,6 +154,7 @@ function ChapterText({
  */
 export function HowItWorks() {
   const [active, setActive] = useState(0);
+  const items = chapters();
   return (
     <section id="how" aria-labelledby="how-title" className="bg-surface-2/60">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-24 md:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
@@ -179,16 +163,16 @@ export function HowItWorks() {
             id="how-title"
             className="font-display text-4xl leading-[1.1] font-semibold tracking-tight md:text-5xl"
           >
-            How a recording becomes a guide.
+            {t("story.how.title")}
           </h2>
-          {chapters.map((chapter, index) => (
+          {items.map((chapter, index) => (
             <ChapterText key={chapter.id} chapter={chapter} index={index} onActive={setActive} />
           ))}
         </div>
         <div className="hidden lg:block">
           <div className="sticky top-[calc(50dvh-min(28vw,380px)/2-2rem)]">
             <div className="shot grid shadow-[0_50px_140px_-50px_var(--glow)]">
-              {chapters.map((chapter, index) => (
+              {items.map((chapter, index) => (
                 <div
                   key={chapter.id}
                   aria-hidden={index !== active}
@@ -199,8 +183,8 @@ export function HowItWorks() {
               ))}
             </div>
             {/* Where you are, and a way to jump to any part of the story. */}
-            <ol className="mt-5 grid grid-cols-3 gap-3" aria-label="Where you are in the story">
-              {chapters.map((chapter, index) => (
+            <ol className="mt-5 grid grid-cols-3 gap-3" aria-label={t("story.how.where")}>
+              {items.map((chapter, index) => (
                 <li key={chapter.id}>
                   <a
                     href={`#chapter-${chapter.id}`}

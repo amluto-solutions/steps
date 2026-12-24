@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { startPage } from "../i18n";
 import { Hero } from "./Hero";
 
 /** Where every step of the feed sits, as a browser would lay it out (jsdom lays out nothing). */
@@ -19,6 +20,11 @@ class InView {
   unobserve() {}
   disconnect() {}
 }
+
+// The page's English words, as main.tsx loads them before the first render.
+beforeAll(async () => {
+  await startPage("home");
+});
 
 beforeEach(() => {
   vi.useFakeTimers();

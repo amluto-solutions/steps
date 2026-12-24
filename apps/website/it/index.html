@@ -5,18 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark light" />
-    <title>IT guide: deploying and managing Steps</title>
-    <meta
-      name="description"
-      content="Install Steps silently with the MSI, set it up for everyone with Group Policy, Intune or the registry, and see exactly what it records and keeps."
-    />
-    <meta property="og:title" content="Steps IT guide" />
-    <meta
-      property="og:description"
-      content="MSI properties, Group Policy and Intune templates, the registry values behind them, and what the app records."
-    />
+    <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08101d" media="(prefers-color-scheme: dark)" />
+    <!-- theme-boot: the stored light or dark choice, before the first paint (vite.config.ts) -->
+    <title>{{t:meta.title}}</title>
+    <meta name="description" content="{{t:meta.description}}" />
+    <meta property="og:title" content="{{t:meta.ogTitle}}" />
+    <meta property="og:description" content="{{t:meta.ogDescription}}" />
     <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://steps.amluto.com/it/" />
+    <meta property="og:url" content="{{url}}" />
+    {{alternates}}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=steps" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=steps" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=steps" />
@@ -24,10 +22,7 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <p class="noscript">
-        The Steps IT guide needs JavaScript. The Group Policy templates are at
-        <a href="/it/amluto-steps-policy-templates.zip">amluto-steps-policy-templates.zip</a>.
-      </p>
+      <p class="noscript">{{t:meta.noscript}}</p>
     </noscript>
     <script type="module" src="/src/it/main.tsx"></script>
   </body>

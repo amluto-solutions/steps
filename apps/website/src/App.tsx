@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 
+import { t } from "./i18n";
 import { ReleaseContext, useRelease } from "./release";
 
 import { Download, Footer } from "./components/Download";
@@ -21,7 +22,7 @@ export function App() {
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-20 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
         >
-          Skip to the content
+          {t("common.skip")}
         </a>
         <Nav />
         {/* The hero's screenshot runs off the right edge on wide screens; nothing scrolls sideways. */}

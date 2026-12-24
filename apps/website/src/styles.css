@@ -3,12 +3,14 @@
 @import "@fontsource/jost/500.css";
 @import "@fontsource/jost/600.css";
 @import "@fontsource/jetbrains-mono/400.css";
+/* The header switch's picture and reveal, the app's own. */
+@import "@amluto-steps/ui/sky-switch.css";
 
 /*
  * Steps website. One palette, from the app's brand tokens (packages/ui/src/styles.css):
  * navy surfaces and one accent, cyan on dark and the brand blue on light (cyan is too pale to
- * read on white). The page follows the visitor's light or dark setting as a whole; no section
- * switches theme.
+ * read on white). The page follows the visitor's light or dark setting, or their choice from the
+ * header switch, as a whole; no section switches theme on its own.
  *
  * Colour comes from the brand's blue and cyan alone (drifting light, lit card edges, the
  * download panel's edge), never as a background to text.
@@ -42,8 +44,12 @@
   color-scheme: light;
 }
 
+/*
+ * Dark: the visitor's choice from the header switch (<html data-theme>, theme/theme.ts), else the
+ * device's. The two blocks hold the same values (theme.test.tsx).
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --page: #08101d;
     --surface: #0f1a2c;
     --surface-2: #14223a;
@@ -64,6 +70,28 @@
     --spot: rgb(72 205 235 / 0.1);
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --page: #08101d;
+  --surface: #0f1a2c;
+  --surface-2: #14223a;
+  --ink: #e6edf5;
+  --muted: #a3b1c2;
+  --line: #22324a;
+  --accent: #48cdeb;
+  --accent-ink: #08101d;
+  --accent-soft: rgb(72 205 235 / 0.12);
+  --shadow: rgb(0 0 0 / 0.45);
+  --glow: rgb(72 205 235 / 0.16);
+  --aurora-a: rgb(30 110 188 / 0.42);
+  --aurora-b: rgb(72 205 235 / 0.2);
+  --aurora-c: rgb(23 72 138 / 0.32);
+  --band-from: #0c2747;
+  --band-to: #08101d;
+  --tile-glass: rgb(15 26 44 / 0.62);
+  --spot: rgb(72 205 235 / 0.1);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -281,4 +309,17 @@ body {
   .ring-panel {
     animation: none;
   }
+}
+
+/* A smaller picture on narrow phones, where the header is full. The button stays 44px. */
+@media (width < 480px) {
+  .theme-switch .sky-switch {
+    --sky-h: 1.375rem;
+    width: 2.75rem;
+  }
+}
+
+/* Taken out of a full header by fitBar.ts; its "⋮" menu has it. */
+[data-fit-out] {
+  display: none !important;
 }
